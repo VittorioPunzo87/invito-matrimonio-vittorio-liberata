@@ -1,0 +1,462 @@
+/* ========================================
+   APERTURA DELLA BUSTA
+======================================== */
+
+const envelope = document.getElementById("envelope");
+const cover = document.getElementById("cover");
+const inside = document.getElementById("inside");
+const invitation = document.getElementById("invitation");
+
+let opened = false;
+
+// Piccolo effetto sonoro simile allo scorrimento della carta
+function playPaperSound() {
+    try {
+        const AudioContext =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContext) return;
+
+        const audioContext = new AudioContext();
+        const duration = 0.35;
+        const sampleRate = audioContext.sampleRate;
+
+        const buffer = audioContext.createBuffer(
+            1,
+            sampleRate * duration,
+            sampleRate
+        );
+
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < data.length; i++) {
+            const fade = 1 - i / data.length;
+            data[i] = (Math.random() * 2 - 1) * fade;
+        }
+
+        const source = audioContext.createBufferSource();
+        const filter = audioContext.createBiquadFilter();
+        const volume = audioContext.createGain();
+
+        source.buffer = buffer;
+
+        filter.type = "lowpass";
+        filter.frequency.value = 1400;
+
+        volume.gain.setValueAtTime(
+            0.035,
+            audioContext.currentTime
+        );
+
+        volume.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + duration
+        );
+
+        source.connect(filter);
+        filter.connect(volume);
+        volume.connect(audioContext.destination);
+
+        source.start();
+
+        source.onended = () => {
+            audioContext.close();
+        };
+
+    } catch (error) {
+        console.log("Audio non disponibile:", error);
+    }
+}
+
+// Apertura della busta
+function openEnvelope() {
+    if (opened) return;
+
+    opened = true;
+
+    playPaperSound();
+
+    envelope.classList.add("opening");
+
+    setTimeout(() => {
+        cover.style.display = "none";
+        inside.style.display = "flex";
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                invitation.classList.add("visible");
+            });
+        });
+
+    }, 1900);
+}
+
+// Clic sulla busta
+envelope.addEventListener("click", openEnvelope);
+
+// Accessibilità: apertura anche con Invio o Spazio
+envelope.setAttribute("tabindex", "0");
+envelope.setAttribute("role", "button");
+envelope.setAttribute("aria-label", "Apri l'invito");
+
+envelope.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openEnvelope();
+    }
+});
+
+
+/* ========================================
+   CONTO ALLA ROVESCIA MATRIMONIO
+======================================== */
+
+const weddingDate = new Date(
+    "2027-10-18T00:00:00+02:00"
+).getTime();
+
+let countdownInterval;
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+    const difference = weddingDate - now;
+
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+
+    if (
+        !daysElement ||
+        !hoursElement ||
+        !minutesElement ||
+        !secondsElement
+    ) {
+        return;
+    }
+
+    if (difference <= 0) {
+
+        document.getElementById("countdown").innerHTML =
+            "<p>IL NOSTRO GIORNO È ARRIVATO!</p>";
+
+        clearInterval(countdownInterval);
+        return;
+    }
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    daysElement.textContent = String(days).padStart(3, "0");
+    hoursElement.textContent = String(hours).padStart(2, "0");
+    minutesElement.textContent = String(minutes).padStart(2, "0");
+    secondsElement.textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+
+countdownInterval = setInterval(updateCountdown, 1000);
+
+
+/* ========================================
+   MODULO RSVP
+   GESTIONE DEI CAMPI DINAMICI
+======================================== */
+
+const rsvpForm = document.getElementById("rsvpForm");
+
+const dettagliPartecipazione =
+    document.getElementById("dettagli-partecipazione");
+
+const descrizioneContainer =
+    document.getElementById("descrizione-container");
+
+const adultiSelect = document.getElementById("adulti");
+const bambiniSelect = document.getElementById("bambini");
+
+const presenzaSi = document.getElementById("presenza-si");
+
+const esigenzeNo = document.getElementById("esigenze-no");
+const esigenzeSi = document.getElementById("esigenze-si");
+
+const descrizioneInput =
+    document.getElementById("descrizione");
+
+const rsvpSubmit = document.getElementById("rsvp-submit");
+const rsvpMessage = document.getElementById("rsvp-message");
+
+const responseFrame =
+    document.getElementById("rsvp-response-frame");
+
+
+// Mostra o nasconde il campo delle esigenze alimentari
+function aggiornaDescrizioneEsigenze() {
+
+    const mostra = esigenzeSi && esigenzeSi.checked;
+
+    if (descrizioneContainer) {
+        descrizioneContainer.hidden = !mostra;
+    }
+
+    if (descrizioneInput) {
+        descrizioneInput.disabled = !mostra;
+        descrizioneInput.required = mostra;
+
+        if (!mostra) {
+            descrizioneInput.value = "";
+        }
+    }
+}
+
+
+// Mostra o nasconde i dettagli della partecipazione
+function aggiornaDettagliPartecipazione() {
+
+    const mostra = presenzaSi && presenzaSi.checked;
+
+    if (dettagliPartecipazione) {
+        dettagliPartecipazione.hidden = !mostra;
+    }
+
+    const campi = [
+        adultiSelect,
+        bambiniSelect,
+        esigenzeNo,
+        esigenzeSi
+    ];
+
+    campi.forEach((campo) => {
+        if (campo) {
+            campo.disabled = !mostra;
+        }
+    });
+
+    // Se la persona non partecipa,
+    // ripristina i valori iniziali
+    if (!mostra) {
+
+        if (adultiSelect) {
+            adultiSelect.value = "";
+        }
+
+        if (bambiniSelect) {
+            bambiniSelect.value = "0";
+        }
+
+        if (esigenzeNo) {
+            esigenzeNo.checked = true;
+        }
+
+        if (esigenzeSi) {
+            esigenzeSi.checked = false;
+        }
+    }
+
+    aggiornaDescrizioneEsigenze();
+}
+
+
+// Ascolta le modifiche alla presenza
+document.querySelectorAll('input[name="presenza"]').forEach(
+    (campo) => {
+        campo.addEventListener(
+            "change",
+            aggiornaDettagliPartecipazione
+        );
+    }
+);
+
+
+// Ascolta le modifiche alle esigenze alimentari
+if (esigenzeNo) {
+    esigenzeNo.addEventListener(
+        "change",
+        aggiornaDescrizioneEsigenze
+    );
+}
+
+if (esigenzeSi) {
+    esigenzeSi.addEventListener(
+        "change",
+        aggiornaDescrizioneEsigenze
+    );
+}
+
+
+// Imposta lo stato iniziale del modulo
+aggiornaDettagliPartecipazione();
+
+
+
+
+
+/* ========================================
+   INVIO RSVP A GOOGLE SHEETS
+   CONFERMA REALE TRAMITE POSTMESSAGE
+======================================== */
+
+if (
+    rsvpForm &&
+    responseFrame &&
+    rsvpSubmit &&
+    rsvpMessage
+) {
+
+    let invioInCorso = false;
+    let richiestaCorrente = "";
+    let timeoutRisposta;
+
+
+    // Avvio dell'invio
+    rsvpForm.addEventListener("submit", () => {
+
+        invioInCorso = true;
+
+        // Genera un identificativo univoco
+        richiestaCorrente = window.crypto?.randomUUID
+            ? window.crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+
+        // Inserisce l'identificativo nel modulo
+        let campoRequestId = rsvpForm.querySelector(
+            'input[name="requestId"]'
+        );
+
+        if (!campoRequestId) {
+            campoRequestId = document.createElement("input");
+            campoRequestId.type = "hidden";
+            campoRequestId.name = "requestId";
+            rsvpForm.appendChild(campoRequestId);
+        }
+
+        campoRequestId.value = richiestaCorrente;
+
+        rsvpSubmit.disabled = true;
+        rsvpSubmit.textContent = "INVIO IN CORSO...";
+
+        rsvpMessage.style.display = "block";
+        rsvpMessage.textContent =
+            "Stiamo registrando la tua risposta...";
+
+        rsvpMessage.className = "";
+
+        // Evita attese indefinite
+        clearTimeout(timeoutRisposta);
+
+        timeoutRisposta = setTimeout(() => {
+
+            if (!invioInCorso) return;
+
+            invioInCorso = false;
+
+            rsvpSubmit.disabled = false;
+            rsvpSubmit.textContent = "INVIA LA CONFERMA";
+
+            rsvpMessage.style.display = "block";
+            rsvpMessage.textContent =
+                "Non abbiamo ricevuto conferma dal server. Controlla la connessione prima di riprovare.";
+
+            rsvpMessage.className = "error";
+
+        }, 30000);
+
+    });
+
+
+    // Ricezione della risposta effettiva da Apps Script
+    window.addEventListener("message", (event) => {
+
+        if (!invioInCorso) return;
+
+        // Verifica la provenienza del messaggio
+        if (
+            !event.origin.endsWith("-script.googleusercontent.com")
+        ) {
+            return;
+        }
+
+        const risposta = event.data;
+
+        if (
+            !risposta ||
+            risposta.type !== "rsvp-result" ||
+            risposta.requestId !== richiestaCorrente
+        ) {
+            return;
+        }
+
+        clearTimeout(timeoutRisposta);
+
+        invioInCorso = false;
+
+        rsvpSubmit.disabled = false;
+        rsvpSubmit.textContent = "INVIA LA CONFERMA";
+
+
+        // Se Google conferma il salvataggio
+        if (risposta.status === "success") {
+
+            rsvpForm.style.display = "none";
+
+            const rsvpIntro = document.getElementById("rsvp-intro");
+
+            if (rsvpIntro) {
+                rsvpIntro.style.display = "none";
+            }
+
+            rsvpMessage.style.display = "none";
+
+            const successScreen =
+                document.getElementById("rsvp-success");
+
+            if (successScreen) {
+
+                successScreen.hidden = false;
+
+                const formContainer =
+                    document.querySelector(".form-container");
+
+                if (formContainer) {
+                    formContainer.classList.add("rsvp-completed");
+                }
+
+                successScreen.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }
+
+            rsvpForm.reset();
+            aggiornaDettagliPartecipazione();
+
+        } else {
+
+            // Se Apps Script comunica un errore
+            rsvpMessage.style.display = "block";
+
+            rsvpMessage.textContent =
+                risposta.message ||
+                "Non è stato possibile registrare la risposta. Riprova.";
+
+            rsvpMessage.className = "error";
+
+        }
+
+    });
+
+}

@@ -5,18 +5,18 @@
 ======================================== */
 
 :root {
-    --ivory: #F7F2E8;
-    --paper: #FFFCF6;
-    --champagne: #E8DDCF;
-    --gold: #A58752;
-    --gold-light: #D8C8B2;
-    --text: #75645C;
-    --dark: #59464A;
+    --ivory: #F3F0E8;
+    --paper: #FBF8F0;
+    --champagne: #D9C6A0;
+    --gold: #B69A62;
+    --gold-light: #CDBB96;
+    --text: #5C5145;
+    --dark: #28382F;
 
     --sage: #718575;
-    --rose: #A47778;
-    --terracotta: #B96F43;
-    --burgundy: #713B49;
+    --rose: #9A5A50;
+    --terracotta: #A65E3F;
+    --burgundy: #653B43;
     --lilac: #B6A1C5;
     --dusty-blue: #829BB8;
 }
@@ -37,153 +37,6 @@ body {
     color: var(--text);
     font-family: "Cormorant Garamond", Georgia, serif;
     overflow-x: hidden;
-}
-
-/* ========================================
-   BUSTA INIZIALE
-======================================== */
-
-#cover {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px 16px;
-    background:
-        radial-gradient(ellipse at center,
-        #fffefa 0%,
-        #f4eee3 65%,
-        #e9dfcf 100%);
-}
-
-.scene {
-    width: 100%;
-    max-width: 520px;
-    perspective: 1200px;
-}
-
-.envelope {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    height: 290px;
-    margin: 0 auto;
-    background: #e9dfcf;
-    border-radius: 3px;
-    box-shadow:
-        0 22px 55px rgba(79, 62, 42, 0.16),
-        0 3px 8px rgba(79, 62, 42, 0.08);
-    cursor: pointer;
-    transform-style: preserve-3d;
-}
-
-.envelope .left,
-.envelope .right,
-.envelope .bottom {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-}
-
-.envelope .left {
-    background: linear-gradient(135deg, #f2e9d9, #e7dac5);
-    clip-path: polygon(0 0, 52% 50%, 0 100%);
-}
-
-.envelope .right {
-    background: linear-gradient(225deg, #f5eddf, #e5d7c2);
-    clip-path: polygon(100% 0, 48% 50%, 100% 100%);
-}
-
-.envelope .bottom {
-    background: linear-gradient(0deg, #e5d8c3, #f1e8d9);
-    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-}
-
-.flap {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    background: linear-gradient(180deg, #f6eddf, #e6d8c2);
-    clip-path: polygon(0 0, 100% 0, 50% 56%);
-    transform-origin: top center;
-    transition: transform 1s ease;
-    backface-visibility: hidden;
-}
-
-.seal {
-    position: absolute;
-    z-index: 7;
-    top: 43%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 66px;
-    height: 66px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(circle at 35% 30%, #e8d5a2, #b28b43 75%);
-    border: 2px solid #d8bd7d;
-    color: #fff9e9;
-    font-family: "Cormorant Garamond", serif;
-    font-size: 20px;
-    letter-spacing: 1px;
-    box-shadow: 0 4px 12px rgba(90, 65, 25, 0.25);
-    transition: opacity 0.4s ease;
-}
-
-.letter {
-    position: absolute;
-    z-index: 2;
-    left: 6%;
-    bottom: 8px;
-    width: 88%;
-    height: 260px;
-    padding: 35px 20px;
-    text-align: center;
-    background: var(--paper);
-    border: 1px solid #e8dcc7;
-    box-shadow: 0 3px 12px rgba(70, 55, 35, 0.12);
-    transition: transform 1.4s cubic-bezier(.2,.75,.25,1);
-}
-
-.letter h1 {
-    color: var(--gold);
-    font-family: "Great Vibes", cursive;
-    font-size: 39px;
-    font-weight: normal;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
-}
-
-.letter p {
-    font-size: 13px;
-    color: #88775f;
-    letter-spacing: 2px;
-}
-
-.envelope.opening .flap {
-    transform: rotateX(180deg);
-    z-index: 1;
-}
-
-.envelope.opening .seal {
-    opacity: 0;
-}
-
-.envelope.opening .letter {
-    transform: translateY(-210px);
-    z-index: 6;
-}
-
-.open-hint {
-    text-align: center;
-    margin-top: 42px;
-    color: #9b835e;
-    font-size: 13px;
-    letter-spacing: 3px;
 }
 
 /* ========================================
@@ -536,27 +389,10 @@ body {
         font-size: 17px;
     }
 
-    .envelope {
-        height: 240px;
-    }
 
-    .letter {
-        height: 215px;
-        padding: 28px 12px;
-    }
 
-    .letter h1 {
-        font-size: 34px;
-    }
 
-    .envelope.opening .letter {
-        transform: translateY(-175px);
-    }
 
-    .open-hint {
-        font-size: 12px;
-        letter-spacing: 2px;
-    }
 }
 
 /* ========================================
@@ -579,7 +415,7 @@ body {
 ======================================== */
 
 .countdown-section {
-    margin-top: 45px;
+    margin-top: 10px;
     padding: 38px 20px 30px;
     background: transparent;
 }
@@ -588,7 +424,7 @@ body {
     color: var(--rose);
     font-size: 13px;
     letter-spacing: 4px;
-    margin-bottom: 30px;
+    margin-bottom: 10px;
     text-transform: uppercase;
 }
 
@@ -993,4 +829,583 @@ body {
     line-height: 1.6;
     text-align: center;
     text-decoration: underline;
+}
+
+
+/* ========================================
+   BUSTA ANIMATA (copertina)
+   Tutto sotto #cover: non tocca la pagina dell'invito.
+======================================== */
+
+#cover {
+  --env-green: #1c3d31;
+  --env-texture: url("assets-autunnali/carta-grana-verde.png");
+  --env-gold: #d9bc7c;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e9e5dc url("assets-autunnali/cover-background.webp") center / cover no-repeat;
+  transition: opacity 0.9s ease;
+}
+
+/* Dissolvenza verso la partecipazione */
+#cover.is-leaving {
+  opacity: 0;
+}
+
+/* =====================================
+   SCENA
+   Quando la busta si apre, tutta la scena scende un po':
+   serve spazio sopra per la partecipazione che esce.
+===================================== */
+
+#cover .scene {
+  position: relative;
+  width: 620px;
+  height: 520px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  transition: translate 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#cover .scene.is-open {
+  translate: 0 calc(100px * var(--fit, 1));
+}
+
+/* =====================================
+   OMBRA A TERRA
+===================================== */
+
+#cover .shadow {
+  position: absolute;
+  bottom: 70px;
+  width: 340px;
+  height: 40px;
+  background: rgba(48, 34, 20, 0.35);
+  border-radius: 50%;
+  filter: blur(24px);
+  transition:
+    transform 0.9s ease 0.3s,
+    opacity 0.6s ease 0.3s;
+}
+
+#cover .scene.is-open .shadow {
+  transform: scale(1.15);
+  opacity: 0.85;
+}
+
+/* =====================================
+   BUSTA
+   Niente preserve-3d qui: l'ordine degli strati e' deciso
+   solo dallo z-index, quindi e' prevedibile.
+===================================== */
+
+#cover .envelope {
+  position: relative;
+  width: 420px;
+  height: 280px;
+  cursor: pointer;
+  animation: floating 4.5s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+#cover .envelope:focus-visible {
+  outline: 2px solid var(--env-gold);
+  outline-offset: 8px;
+}
+
+#cover .scene:not(.is-open) .envelope:hover {
+  filter: brightness(1.05);
+}
+
+#cover .scene.is-open .envelope {
+  cursor: default;
+  animation-play-state: paused;
+}
+
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(0.35deg);
+  }
+}
+
+/* =====================================
+   STRATO 1 - RETRO / INTERNO DELLA BUSTA
+   Piu' scuro del fronte: e' l'interno, in ombra.
+===================================== */
+
+#cover .back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 4px;
+
+  background:
+    var(--env-texture) 0 0 / 512px 512px repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2) 65%),
+    var(--env-green);
+
+  box-shadow:
+    0 28px 60px rgba(35, 25, 14, 0.35),
+    0 6px 14px rgba(35, 25, 14, 0.25);
+}
+
+/* =====================================
+   STRATO 2 - PARTECIPAZIONE
+   Sempre completamente opaca. Nasce nascosta perche'
+   e' dietro la tasca e dietro il lembo, non perche'
+   e' trasparente.
+===================================== */
+
+#cover .letter-wrapper {
+  position: absolute;
+  left: 22px;
+  top: 14px;
+  width: 376px;
+  height: 250px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+#cover .letter {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transition: transform 1.2s cubic-bezier(0.25, 0.6, 0.25, 1);
+}
+
+/* Fase 2: esce dalla busta (resta dietro la tasca) */
+#cover .scene.is-rise .letter {
+  transform: translateY(-275px) rotate(-1deg);
+}
+
+/* Fase 3: e' completamente fuori, ora puo' passare davanti */
+#cover .scene.is-front .letter-wrapper {
+  z-index: 30;
+}
+
+#cover .scene.is-front .letter {
+  transform: translateY(-70px) rotate(0deg) scale(1.15);
+  transition: transform 1s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* =====================================
+   CARTA INTERNA
+===================================== */
+
+#cover .paper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  overflow: hidden;
+  border-radius: 3px;
+
+  background: linear-gradient(145deg, #fffdf6, #f5eddd);
+
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1px #e6d8bc;
+
+  transition: box-shadow 1s ease;
+}
+
+#cover .scene.is-front .paper {
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.3),
+    0 6px 14px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1px #e6d8bc;
+}
+
+#cover .paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.5), transparent 40%);
+  pointer-events: none;
+}
+
+#cover .paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(90, 65, 35, 0.08) 4px
+  );
+  pointer-events: none;
+}
+
+#cover .panel {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #fffaf0;
+}
+
+/* =====================================
+   COPERTINA DELLA PARTECIPAZIONE
+===================================== */
+
+#cover .card-cover {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 18px;
+}
+
+#cover .mini {
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: #a17b43;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+#cover .card-cover h1 {
+  font-size: 40px;
+  font-family: "Great Vibes", "Brush Script MT", cursive;
+  color: #385344;
+  line-height: 1.1;
+  margin-bottom: 5px;
+}
+
+#cover .card-cover h2 {
+  font-size: 23px;
+  color: #8c6438;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: normal;
+}
+
+#cover .card-cover p {
+  margin-top: 20px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: #9b7846;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* =====================================
+   STRATO 3 - TASCA FRONTALE
+   Tre pieghe con colore PIENO (prima avevano solo
+   texture e velature semitrasparenti: era questo
+   a far vedere la partecipazione attraverso la busta).
+   Il filtro sul contenitore proietta l'ombra della
+   tasca verso l'alto, sulla partecipazione.
+===================================== */
+
+#cover .pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  border-radius: 4px;
+  pointer-events: none;
+  filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, 0.35));
+}
+
+#cover .fold {
+  position: absolute;
+}
+
+/* Filo di luce sul bordo della carta */
+#cover .fold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+#cover .left-fold {
+  left: 0;
+  top: 0;
+  width: 52%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.1)),
+    var(--env-texture) 0 0 / 512px 512px repeat,
+    var(--env-green);
+}
+
+#cover .left-fold::before {
+  clip-path: polygon(0 0, 100% 50%, 100% calc(50% + 2px), 0 2px);
+}
+
+#cover .right-fold {
+  right: 0;
+  top: 0;
+  width: 52%;
+  height: 100%;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  background:
+    linear-gradient(260deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.14)),
+    var(--env-texture) 0 0 / 512px 512px repeat,
+    var(--env-green);
+}
+
+#cover .right-fold::before {
+  clip-path: polygon(100% 0, 0 50%, 0 calc(50% + 2px), 100% 2px);
+}
+
+#cover .bottom-fold {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 58%;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.12)),
+    var(--env-texture) 0 0 / 512px 512px repeat,
+    var(--env-green);
+}
+
+#cover .bottom-fold::before {
+  clip-path: polygon(0 100%, 50% 0, 100% 100%, calc(100% - 4px) 100%, 50% 4px, 4px 100%);
+}
+
+/* =====================================
+   SCRITTA SULLA BUSTA
+===================================== */
+
+#cover .address {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 160px;
+  z-index: 21;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  color: var(--env-gold);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+#cover .address .names {
+  font-family: "Great Vibes", "Brush Script MT", cursive;
+  font-size: 34px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+#cover .address .line {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  line-height: 1.9;
+}
+
+/* =====================================
+   STRATO 4 - LEMBO SUPERIORE (3D)
+   - .flap-wrap  : z-index e ombra proiettata
+   - .flap-stage : prospettiva (solo qui, non su tutta la scena)
+   - .flap       : ruota attorno al bordo superiore
+   - due facce   : fuori (verde) e dentro (verde scuro),
+                   con backface-visibility per mostrare
+                   quella giusta durante la rotazione
+===================================== */
+
+#cover .flap-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 150px;
+  z-index: 30;
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.3));
+  /* Il lembo passa dietro la partecipazione a meta' rotazione (circa 90 gradi) */
+  transition: z-index 0s linear 0.35s;
+}
+
+#cover .scene.is-open .flap-wrap {
+  z-index: 5;
+}
+
+#cover .flap-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  perspective-origin: 50% 140px;
+}
+
+#cover .flap {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+/* Si apre verso chi guarda e si ribalta sopra la busta */
+#cover .scene.is-open .flap {
+  transform: rotateX(180deg);
+}
+
+#cover .flap-face {
+  position: absolute;
+  inset: 0;
+  clip-path: path(
+    "M0 4 Q0 0 4 0 H416 Q420 0 420 4 C420 62 290 140 210 150 C130 140 0 62 0 4 Z"
+  );
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+#cover .flap-front {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 45%),
+    var(--env-texture) 0 0 / 512px 512px repeat,
+    var(--env-green);
+}
+
+#cover .flap-inside {
+  transform: rotateY(180deg);
+  background:
+    var(--env-texture) 0 0 / 512px 512px repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.12)),
+    var(--env-green);
+}
+
+/* =====================================
+   SIGILLO DORATO
+   Figlio diretto del lembo: ruota con lui e sparisce
+   quando il lembo si ribalta (backface-visibility).
+===================================== */
+
+#cover .seal {
+  position: absolute;
+  left: 50%;
+  top: 78px;
+
+  width: 78px;
+  height: 76px;
+
+  transform: translateX(-50%) translateZ(1px) rotate(-7deg);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  isolation: isolate;
+  border-radius: 48% 43% 53% 45% / 44% 53% 43% 55%;
+
+  background:
+    radial-gradient(ellipse at 30% 22%, #f8e6b8 0%, transparent 32%),
+    radial-gradient(ellipse at 72% 75%, #98703a 0%, transparent 42%),
+    linear-gradient(135deg, #e7c783, #c49a51 48%, #a77a3d 75%, #e2c17d);
+
+  border: 1px solid rgba(133, 91, 39, 0.65);
+
+  color: #fff0ca;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  letter-spacing: -2px;
+  text-shadow: 0 1px 2px rgba(80, 45, 10, 0.6);
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.32),
+    inset 0 3px 5px rgba(255, 255, 255, 0.45),
+    inset 0 -5px 7px rgba(90, 55, 20, 0.3);
+
+  transition: transform 0.4s ease;
+}
+
+#cover .seal::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: 43% 53% 46% 55% / 54% 44% 56% 45%;
+  background: linear-gradient(145deg, #e8c98b, #b78b49 55%, #d9b675);
+  box-shadow:
+    0 3px 6px rgba(70, 40, 15, 0.25),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35);
+}
+
+#cover .seal::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 239, 195, 0.35);
+  border-radius: 47% 53% 44% 56% / 52% 45% 55% 48%;
+  pointer-events: none;
+}
+
+#cover .scene:not(.is-open) .envelope:hover .seal {
+  transform: translateX(-50%) translateZ(1px) rotate(-7deg) scale(1.05);
+}
+
+
+
+/* La scena non deve restringersi su schermi stretti: la adatta lo script (--fit) */
+#cover .scene {
+  flex: none;
+  transform: scale(var(--fit, 1));
+}
+
+#cover .envelope {
+  flex: none;
+}
+
+/* Testo sotto la busta */
+#cover .open-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5vh;
+  z-index: 3;
+  padding: 0 16px;
+  text-align: center;
+  pointer-events: none;
+
+  color: #705333;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+
+  transition: opacity 0.4s ease;
+}
+
+@media (max-width: 600px) {
+  #cover .open-hint {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cover .envelope {
+    animation: none;
+  }
 }

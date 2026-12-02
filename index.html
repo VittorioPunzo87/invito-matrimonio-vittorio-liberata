@@ -12,22 +12,6 @@
 
     <meta name="theme-color" content="#f8f5ed">
 
-     <!-- Anteprima Whatsapp -->
-    <!-- Anteprima condivisione WhatsApp e social -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Vittorio & Liberata - 18 Ottobre 2027">
-<meta property="og:description" content="Siamo felici di invitarvi a celebrare con noi il giorno del nostro matrimonio!">
-<meta property="og:image" content="https://vittoriopunzo87.github.io/invito-matrimonio-vittorio-liberata/anteprima-matrimonio.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:url" content="https://vittoriopunzo87.github.io/invito-matrimonio-vittorio-liberata/">
-<meta property="og:locale" content="it_IT">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Vittorio & Liberata - 18 Ottobre 2027">
-<meta name="twitter:description" content="Siamo felici di invitarvi a celebrare con noi il giorno del nostro matrimonio!">
-<meta name="twitter:image" content="https://vittoriopunzo87.github.io/invito-matrimonio-vittorio-liberata/anteprima-matrimonio.jpg">
     <!-- Caratteri eleganti -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,34 +26,75 @@
 
     <main>
 
-        <!-- BUSTA INIZIALE -->
-        <section id="cover">
 
-            <div class="scene">
 
-                <div class="envelope" id="envelope">
+<!-- BUSTA INIZIALE AUTUNNALE (animata) -->
+<section id="cover">
 
-                    <div class="letter">
-                        <h1>Vittorio & Liberata</h1>
-                        <p>18 OTTOBRE 2027</p>
+    <div class="scene" id="scene">
+
+        <div class="shadow"></div>
+
+        <div class="envelope" id="envelope"
+             tabindex="0"
+             role="button"
+             aria-label="Apri l'invito">
+
+            <!-- 1. Retro / interno della busta -->
+            <div class="back"></div>
+
+            <!-- 2. Cartoncino: sta DENTRO la busta, dietro la tasca -->
+            <div class="letter-wrapper">
+                <div class="letter">
+                    <div class="paper">
+                        <section class="panel center">
+                            <div class="card-cover">
+                                <span class="mini">V &amp; L</span>
+                                <h1>Vittorio &amp; Liberata</h1>
+                                <h2>Il nostro matrimonio</h2>
+                                <p>18 Ottobre 2027</p>
+                            </div>
+                        </section>
                     </div>
-
-                    <div class="left"></div>
-                    <div class="right"></div>
-                    <div class="bottom"></div>
-                    <div class="flap"></div>
-
-                    <div class="seal">V & L</div>
-
                 </div>
-
-                <p class="open-hint">
-                    TOCCA LA BUSTA PER APRIRE L'INVITO
-                </p>
-
             </div>
 
-        </section>
+            <!-- 3. Tasca frontale -->
+            <div class="pocket">
+                <div class="fold left-fold"></div>
+                <div class="fold right-fold"></div>
+                <div class="fold bottom-fold"></div>
+            </div>
+
+            <!-- Scritta sulla busta -->
+            <div class="address">
+                <span class="names">Vittorio &amp; Liberata</span>
+                <span class="line">Vi invitano al loro Matrimonio</span>
+                <span class="line">Partecipazione di Nozze</span>
+            </div>
+
+            <!-- 4. Lembo superiore con sigillo -->
+            <div class="flap-wrap">
+                <div class="flap-stage">
+                    <div class="flap">
+                        <div class="flap-face flap-inside"></div>
+                        <div class="flap-face flap-front"></div>
+                        <div class="seal">V&amp;L</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="open-hint" id="hint">
+        TOCCA LA BUSTA PER APRIRE L'INVITO
+    </p>
+
+</section>
+
+
 
 
         <!-- INVITO COMPLETO -->
@@ -83,8 +108,8 @@
                     <p class="small-title">
                         IL NOSTRO GIORNO SPECIALE
                     </p>
-
-                    <div class="monogram">V & L</div>
+					</br>
+					</br>
 
                     <h1 class="couple-names">
                         Vittorio & Liberata
@@ -94,11 +119,11 @@
                         Ci sono momenti che rendono la vita
                         indimenticabile e persone che li rendono
                         ancora più preziosi.
-                        <br><br>
+                        <br>
                         Abbiamo scelto di condividere il nostro
                         cammino e desideriamo festeggiare questo
                         giorno speciale insieme a voi.
-                        <br><br>
+                        <br>
                         La vostra presenza sarà per noi
                         il regalo più bello.
                     </p>

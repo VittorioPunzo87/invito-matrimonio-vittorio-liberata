@@ -69,18 +69,38 @@ function playPaperSound() {
 }
 
 // Apertura della busta
-function openEnvelope() {
-    if (opened) return;
 
-    opened = true;
+const scene = document.getElementById("scene");
+const hint = document.getElementById("hint");
 
-    playPaperSound();
+// Tempi della sequenza (millisecondi)
+const RISE_DELAY = 650;    // il cartoncino inizia a salire mentre il lembo finisce di aprirsi
+const FRONT_DELAY = 1900;  // il cartoncino, fuori dalla busta, passa in primo piano
+const LEAVE_DELAY = 4300;  // pausa per vedere il cartoncino, poi si passa alla partecipazione
+const FADE_DURATION = 900; // durata della dissolvenza della copertina
 
-    envelope.classList.add("opening");
+// Adatta la scena allo schermo (telefoni e finestre basse)
+function fitScene() {
+    const scale = Math.min(
+        1,
+        window.innerWidth / 470,
+        window.innerHeight / 640
+    );
+
+    scene.style.setProperty("--fit", scale.toFixed(3));
+}
+
+fitScene();
+window.addEventListener("resize", fitScene);
+
+// Dissolvenza dalla busta alla partecipazione
+function showInvitation() {
+    cover.classList.add("is-leaving");
 
     setTimeout(() => {
         cover.style.display = "none";
         inside.style.display = "flex";
+        window.scrollTo(0, 0);
 
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
@@ -88,17 +108,34 @@ function openEnvelope() {
             });
         });
 
-    }, 1900);
+    }, FADE_DURATION);
 }
+
+function openEnvelope() {
+    if (opened) return;
+
+    opened = true;
+
+    hint.style.opacity = "0";
+
+    // Fase 1: si apre il lembo
+    scene.classList.add("is-open");
+
+    // Fase 2: il cartoncino esce dalla busta
+    setTimeout(() => scene.classList.add("is-rise"), RISE_DELAY);
+
+    // Fase 3: il cartoncino passa davanti alla busta
+    setTimeout(() => scene.classList.add("is-front"), FRONT_DELAY);
+
+    // Fase 4: si mostra la partecipazione completa
+    setTimeout(showInvitation, LEAVE_DELAY);
+}
+
 
 // Clic sulla busta
 envelope.addEventListener("click", openEnvelope);
 
 // Accessibilità: apertura anche con Invio o Spazio
-envelope.setAttribute("tabindex", "0");
-envelope.setAttribute("role", "button");
-envelope.setAttribute("aria-label", "Apri l'invito");
-
 envelope.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();

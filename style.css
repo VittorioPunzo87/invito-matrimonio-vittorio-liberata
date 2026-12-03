@@ -849,7 +849,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #e9e5dc url("assets-autunnali/cover-background.webp") center / cover no-repeat;
+    background: #e9e5dc url("assets-autunnali/cover-background-v3.webp") center / cover no-repeat;
   transition: opacity 0.9s ease;
 }
 
@@ -1373,5 +1373,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   #cover .envelope {
     animation: none;
+  }
+}
+
+/* ========================================
+   SFONDO SU SMARTPHONE
+   Mostra l'acero grande e porta il testo sopra la busta.
+======================================== */
+
+@media (max-aspect-ratio: 7/10) {
+  #cover {
+    background-position: 72% center;
+  }
+
+  #cover .open-hint {
+    top: 27vh;
+    bottom: auto;
   }
 }

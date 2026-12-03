@@ -1383,7 +1383,7 @@ body {
 
 @media (max-aspect-ratio: 7/10) {
   #cover {
-    background-position: 72% center;
+    background-position: 62% center;
   }
 
   #cover .open-hint {
@@ -1393,7 +1393,8 @@ body {
     right: auto;
     transform: translateX(-50%);
     width: max-content;
-    max-width: calc(100% - 32px);
+    max-width: 230px;
+    text-wrap: balance;
     text-shadow:
       0 0 6px rgba(255, 250, 240, 0.95),
       0 1px 2px rgba(255, 250, 240, 0.9);

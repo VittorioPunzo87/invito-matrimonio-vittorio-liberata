@@ -849,7 +849,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-    background: #e9e5dc url("assets-autunnali/cover-background-v3.webp") center / cover no-repeat;
+  background: #e9e5dc url("assets-autunnali/cover-background-v3.webp") center / cover no-repeat;
   transition: opacity 0.9s ease;
 }
 
@@ -978,11 +978,13 @@ body {
   height: 250px;
   z-index: 8;
   pointer-events: none;
+  /* finche' il cartoncino e' dentro, cio' che sporge sotto la busta non si vede */
+  clip-path: inset(-900px -100px 0 -100px);
 }
 
 #cover .letter {
   width: 100%;
-  height: 100%;
+  height: 350px;
   will-change: transform;
   transition: transform 1.2s cubic-bezier(0.25, 0.6, 0.25, 1);
 }
@@ -995,10 +997,11 @@ body {
 /* Fase 3: e' completamente fuori, ora puo' passare davanti */
 #cover .scene.is-front .letter-wrapper {
   z-index: 30;
+  clip-path: none;
 }
 
 #cover .scene.is-front .letter {
-  transform: translateY(-70px) rotate(0deg) scale(1.15);
+  transform: translateY(-49px) rotate(0deg);
   transition: transform 1s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
@@ -1012,43 +1015,28 @@ body {
   height: 100%;
   display: flex;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 2px;
 
-  background: linear-gradient(145deg, #fffdf6, #f5eddd);
+  /* stessa carta, stessa cornice della pagina dell'invito */
+  background: linear-gradient(145deg, #fffcf6 0%, #fbf7ef 55%, #f5eee3 100%);
+  border: 1px solid rgba(164, 119, 120, 0.35);
 
-  box-shadow:
-    0 2px 5px rgba(0, 0, 0, 0.18),
-    inset 0 0 0 1px #e6d8bc;
-
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
   transition: box-shadow 1s ease;
 }
 
 #cover .scene.is-front .paper {
   box-shadow:
     0 30px 60px rgba(0, 0, 0, 0.3),
-    0 6px 14px rgba(0, 0, 0, 0.18),
-    inset 0 0 0 1px #e6d8bc;
+    0 6px 14px rgba(0, 0, 0, 0.18);
 }
 
+/* filetto dorato interno, come nell'invito */
 #cover .paper::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(rgba(255, 255, 255, 0.5), transparent 40%);
-  pointer-events: none;
-}
-
-#cover .paper::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.07;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 3px,
-    rgba(90, 65, 35, 0.08) 4px
-  );
+  inset: 6px;
+  border: 1px solid rgba(185, 154, 96, 0.30);
   pointer-events: none;
 }
 
@@ -1059,11 +1047,13 @@ body {
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  background: #fffaf0;
+  background: transparent;
 }
 
 /* =====================================
-   COPERTINA DELLA PARTECIPAZIONE
+   CONTENUTO DEL CARTONCINO
+   Stessi colori e caratteri della prima schermata
+   dell'invito: bouquet, titolo, nomi, data.
 ===================================== */
 
 #cover .card-cover {
@@ -1071,41 +1061,43 @@ body {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   text-align: center;
-  padding: 18px;
+  padding: 12px 22px 12px;
 }
 
-#cover .mini {
-  font-size: 13px;
-  letter-spacing: 6px;
-  color: #a17b43;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+#cover .card-flowers {
+  width: 236px;
+  height: 99px;
+  flex: none;
+  background: url("fiori_trasparenti_v2.png") center / 100% 100% no-repeat;
+}
+
+#cover .card-kicker {
+  margin-top: 2px;
+  color: #b69a62;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 8.5px;
+  letter-spacing: 3px;
+  line-height: 1.9;
 }
 
 #cover .card-cover h1 {
-  font-size: 40px;
+  color: #9a5a50;
   font-family: "Great Vibes", "Brush Script MT", cursive;
-  color: #385344;
-  line-height: 1.1;
-  margin-bottom: 5px;
-}
-
-#cover .card-cover h2 {
-  font-size: 23px;
-  color: #8c6438;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 40px;
   font-weight: normal;
+  line-height: 1.2;
+  margin: 4px 0 8px;
 }
 
-#cover .card-cover p {
-  margin-top: 20px;
+#cover .card-intro {
+  color: #5c5145;
   font-family: "Cormorant Garamond", Georgia, serif;
-  color: #9b7846;
   font-size: 13px;
-  letter-spacing: 2px;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
 /* =====================================
@@ -1330,8 +1322,6 @@ body {
   transform: translateX(-50%) translateZ(1px) scale(1.04);
 }
 
-
-
 /* La scena non deve restringersi su schermi stretti: la adatta lo script (--fit) */
 #cover .scene {
   flex: none;
@@ -1377,8 +1367,9 @@ body {
 }
 
 /* ========================================
-   SFONDO SU SMARTPHONE
-   Mostra l'acero grande e porta il testo sopra la busta.
+   SFONDO E TESTO SU SMARTPHONE
+   La zona visibile si sposta a destra per mostrare l'acero;
+   il testo sta sotto la busta, su due righe, in una zona libera.
 ======================================== */
 
 @media (max-aspect-ratio: 7/10) {

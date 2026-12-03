@@ -87,7 +87,7 @@ function fitScene() {
         window.innerHeight / 640
     );
 
-    scene.style.setProperty("--fit", scale.toFixed(3));
+    cover.style.setProperty("--fit", scale.toFixed(3));
 }
 
 fitScene();

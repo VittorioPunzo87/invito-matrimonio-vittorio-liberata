@@ -1387,7 +1387,16 @@ body {
   }
 
   #cover .open-hint {
-    top: 27vh;
+    top: calc(50% + (140px * var(--fit, 1)) + 20px);
     bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 250, 240, 0.78);
+    text-shadow: none;
   }
 }

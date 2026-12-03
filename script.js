@@ -76,7 +76,7 @@ const hint = document.getElementById("hint");
 // Tempi della sequenza (millisecondi)
 const RISE_DELAY = 650;    // il cartoncino inizia a salire mentre il lembo finisce di aprirsi
 const FRONT_DELAY = 1900;  // il cartoncino, fuori dalla busta, passa in primo piano
-const LEAVE_DELAY = 4300;  // pausa per vedere il cartoncino, poi si passa alla partecipazione
+const LEAVE_DELAY = 2455;  // pausa per vedere il cartoncino, poi si passa alla partecipazione
 const FADE_DURATION = 900; // durata della dissolvenza della copertina
 
 // Adatta la scena allo schermo (telefoni e finestre basse)

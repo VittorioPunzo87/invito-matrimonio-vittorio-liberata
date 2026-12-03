@@ -198,9 +198,12 @@ body {
 }
 
 .event-details {
+    position: relative;
+    isolation: isolate;
     display: inline-block;
-    min-width: 230px;
-    padding: 23px 30px;
+    min-width: 280px;
+    max-width: 100%;
+    padding: 28px 34px;
     line-height: 2;
     color: #82735d;
     font-size: 17px;
@@ -208,11 +211,80 @@ body {
     border-bottom: 1px solid rgba(217, 198, 158, 0.65);
 }
 
+
+
+.event-section {
+    position: relative;
+    isolation: isolate;
+}
+
+.event-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--event-bg) var(--event-pos, center) / cover no-repeat;
+    opacity: 0.25;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+.event-ceremony {
+    --event-bg: url("assets-autunnali/chiesa.webp");
+    --event-pos: center 30%;
+}
+
+.event-reception {
+    --event-bg: url("assets-autunnali/hotel.webp");
+    --event-pos: center 60%;
+}
+
+.event-section.event-ceremony::before {
+    opacity: 0.16;
+    filter: sepia(0.5);
+}
+
 .event-place {
     color: var(--dark);
     font-size: 24px;
     font-weight: 500;
     margin-bottom: 5px;
+}
+.map-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 26px;
+    color: var(--terracotta);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: rgba(251, 248, 240, 0.7);
+    box-shadow: 0 2px 8px rgba(101, 59, 67, 0.08);
+    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.map-link::before {
+    content: "✦ ";
+    color: var(--gold);
+    transition: color 0.25s;
+}
+
+.map-link:hover,
+.map-link:active {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: var(--paper);
+    transform: translateY(-1px);
+}
+
+.map-link:hover::before,
+.map-link:active::before {
+    color: var(--champagne);
 }
 
 /* ========================================
@@ -876,7 +948,7 @@ body {
 }
 
 #cover .scene.is-open {
-  translate: 0 calc(100px * var(--fit, 1));
+  translate: 0 calc(130px * var(--fit, 1));
 }
 
 /* =====================================
@@ -984,14 +1056,14 @@ body {
 
 #cover .letter {
   width: 100%;
-  height: 350px;
+  height: 290px;
   will-change: transform;
   transition: transform 1.2s cubic-bezier(0.25, 0.6, 0.25, 1);
 }
 
 /* Fase 2: esce dalla busta (resta dietro la tasca) */
 #cover .scene.is-rise .letter {
-  transform: translateY(-275px) rotate(-1deg);
+  transform: translateY(-310px) rotate(-1deg);
 }
 
 /* Fase 3: e' completamente fuori, ora puo' passare davanti */
@@ -1001,7 +1073,7 @@ body {
 }
 
 #cover .scene.is-front .letter {
-  transform: translateY(-49px) rotate(0deg);
+  transform: translateY(-110px) rotate(0deg);
   transition: transform 1s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
@@ -1064,12 +1136,12 @@ body {
   justify-content: flex-start;
   align-items: center;
   text-align: center;
-  padding: 12px 22px 12px;
+  padding: 10px 22px 10px;
 }
 
 #cover .card-flowers {
-  width: 236px;
-  height: 99px;
+  width: 200px;
+  height: 84px;
   flex: none;
   background: url("fiori_trasparenti_v2.png") center / 100% 100% no-repeat;
 }
@@ -1086,10 +1158,10 @@ body {
 #cover .card-cover h1 {
   color: #9a5a50;
   font-family: "Great Vibes", "Brush Script MT", cursive;
-  font-size: 40px;
+  font-size: 38px;
   font-weight: normal;
-  line-height: 1.2;
-  margin: 4px 0 8px;
+  line-height: 1.15;
+  margin: 2px 0 6px;
 }
 
 #cover .card-intro {
@@ -1097,7 +1169,7 @@ body {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 13px;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 /* =====================================

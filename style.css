@@ -262,7 +262,8 @@ body {
 /* BOTTONI: stessa regola per "Come arrivare", "Conferma la presenza" e "Invia la conferma" */
 .map-link,
 #rsvp-open,
-#rsvp-submit {
+#rsvp-submit 
+.btn-foto {
     display: inline-block;
     margin-top: 10px;
     padding: 9px 26px;
@@ -286,7 +287,8 @@ body {
 
 .map-link::before,
 #rsvp-open::before,
-#rsvp-submit::before {
+#rsvp-submit::before 
+.btn-foto::before {
     content: "";
     display: inline-block;
     width: 22px;
@@ -304,7 +306,9 @@ body {
 #rsvp-open:hover,
 #rsvp-open:active,
 #rsvp-submit:hover,
-#rsvp-submit:active {
+#rsvp-submit:active
+.btn-foto:hover, 
+.btn-foto:active {
     background: var(--terracotta);
     border-color: var(--terracotta);
     color: var(--paper);
@@ -316,8 +320,9 @@ body {
 #rsvp-open:hover::before,
 #rsvp-open:active::before,
 #rsvp-submit:hover::before,
-#rsvp-submit:active::before {
-    background-color: var(--champagne);
+#rsvp-submit:active::before
+.btn-foto:hover::before,
+.btn-foto:active::before {
 }
 
 /* I due bottoni del modulo vanno centrati e distanziati */
@@ -328,8 +333,6 @@ body {
     margin: 28px auto 0;
 }
 
-    background-color: var(--champagne);
-}
 
 /* ========================================
    CHIUSURA

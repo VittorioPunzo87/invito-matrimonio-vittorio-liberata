@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#f8f5ed">
+    <title>Le vostre foto - Vittorio &amp; Liberata</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .foto-wrap { max-width: 560px; margin: 0 auto; padding: 48px 20px 60px; text-align: center; }
+        .foto-title { font-family: "Great Vibes", cursive; font-weight: normal; font-size: 52px; line-height: 1.2; color: var(--rose); margin: 10px 0 14px; }
+        .foto-intro { font-size: 19px; line-height: 1.8; color: var(--text); margin-bottom: 8px; }
+        .foto-avviso { margin-top: 30px; padding: 24px 16px; font-size: 22px; font-style: italic; line-height: 1.7; color: var(--terracotta); border-top: 1px solid var(--gold-light); border-bottom: 1px solid var(--gold-light); }
+
+        #foto-aperto label { display: block; margin: 26px 0 8px; font-size: 19px; font-weight: 500; color: var(--dark); }
+        #foto-nome { width: 100%; padding: 13px 14px; box-sizing: border-box; border: 1px solid rgba(180, 157, 112, 0.55); border-radius: 4px; background: #fffdf9; color: var(--dark); font-family: inherit; font-size: 16px; outline: none; }
+        #foto-nome:focus { border-color: #b49d70; box-shadow: 0 0 0 2px rgba(180, 157, 112, 0.12); }
+
+        .foto-wrap .btn-foto { display: block; width: fit-content; margin: 26px auto 0; }
+        .foto-wrap .btn-foto:disabled { opacity: 0.6; cursor: wait; }
+        .foto-privacy { margin-top: 18px; font-size: 15px; font-style: italic; line-height: 1.6; color: var(--text); }
+        .foto-attenzione { margin-top: 10px; font-size: 14px; color: var(--sage); }
+
+        #foto-elenco { list-style: none; margin: 24px 0 0; padding: 0; text-align: left; }
+        #foto-elenco li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid rgba(217, 198, 158, 0.5); font-size: 15px; }
+        .f-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .f-stato { color: var(--gold); }
+        .f-barra { grid-column: 1 / -1; height: 4px; overflow: hidden; border-radius: 2px; background: rgba(217, 198, 158, 0.35); }
+        .f-barra div { width: 0; height: 100%; background: var(--gold); transition: width 0.2s; }
+        #foto-elenco li.fatto .f-stato { color: #55734e; }
+        #foto-elenco li.fatto .f-barra div { width: 100%; background: #7d9a73; }
+        #foto-elenco li.errore .f-stato { color: #a04444; }
+
+        #foto-stato { margin-top: 18px; font-size: 19px; line-height: 1.6; color: var(--terracotta); }
+    </style>
+</head>
+<body>
+
+    <main class="foto-wrap">
+
+        <div class="section-ornament ornament-anelli"></div>
+
+        <p class="small-title">I NOSTRI RICORDI</p>
+
+        <h1 class="foto-title">Le vostre foto</h1>
+
+        <p class="foto-intro">
+            Anche attraverso i vostri occhi vogliamo rivivere
+            ogni emozione di questa giornata.
+        </p>
+
+        <!-- Prima del giorno delle nozze -->
+        <section id="foto-chiuso" hidden>
+            <p class="foto-avviso">
+                Il caricamento delle foto sarà disponibile<br>
+                dal 18 ottobre 2027.<br>
+                Vi aspettiamo!
+            </p>
+        </section>
+
+        <!-- Dal giorno delle nozze -->
+        <section id="foto-aperto" hidden>
+
+            <label for="foto-nome">Il tuo nome (facoltativo)</label>
+            <input type="text" id="foto-nome" maxlength="40" placeholder="Così sappiamo chi ringraziare" autocomplete="name">
+
+            <input type="file" id="foto-file" accept="image/*" multiple hidden>
+            <button type="button" id="foto-scegli" class="btn-foto">Scegli le foto</button>
+
+            <p class="foto-privacy">
+                Caricando le foto accetti che siano condivise
+                con gli sposi e con gli altri invitati.
+            </p>
+
+            <p class="foto-attenzione">
+                Puoi sceglierne fino a 20 alla volta.
+                Tieni lo schermo acceso fino al termine.
+            </p>
+
+            <ul id="foto-elenco"></ul>
+            <p id="foto-stato" role="status" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsJULB3dTvIqEyKUa_FeAWZ0JClleQRlHC6kdR1Cl5DSKn8nZ3PFQ5wVLmSg4BUgLm/exec";
+
+        const DATA_APERTURA = new Date("2027-10-18T00:00:00+02:00");
+        const MAX_FOTO = 20;
+        const IN_PARALLELO = 3;
+        const TENTATIVI = 3;
+
+        const sezioneChiusa = document.getElementById("foto-chiuso");
+        const sezioneAperta = document.getElementById("foto-aperto");
+        const nomeInput = document.getElementById("foto-nome");
+        const fileInput = document.getElementById("foto-file");
+        const scegli = document.getElementById("foto-scegli");
+        const elenco = document.getElementById("foto-elenco");
+        const stato = document.getElementById("foto-stato");
+
+        // Aperto dal 18 ottobre 2027. Per le prove: aggiungi ?prova all'indirizzo
+        const prova = new URLSearchParams(location.search).has("prova");
+        const aperto = prova || Date.now() >= DATA_APERTURA.getTime();
+
+        sezioneChiusa.hidden = aperto;
+        sezioneAperta.hidden = !aperto;
+
+        // Il nome viene ricordato su questo telefono
+        try {
+            nomeInput.value = localStorage.getItem("fotoNome") || "";
+        } catch (errore) {}
+
+        function salvaNome() {
+            try {
+                localStorage.setItem("fotoNome", nomeInput.value.trim());
+            } catch (errore) {}
+        }
+
+        function pausa(ms) {
+            return new Promise((resolve) => setTimeout(resolve, ms));
+        }
+
+        function tipoDi(file) {
+            return file.type || "image/jpeg";
+        }
+
+        function avviso(evento) {
+            evento.preventDefault();
+            evento.returnValue = "";
+        }
+
+        // PASSO 1: chiede allo script l'indirizzo di caricamento
+        async function chiediIndirizzo(file) {
+            const parametri = new URLSearchParams({
+                azione: "avvia",
+                origine: location.origin,
+                nome: nomeInput.value.trim(),
+                nomeFile: file.name,
+                tipo: tipoDi(file),
+                dimensione: String(file.size)
+            });
+
+            const risposta = await fetch(SCRIPT_URL + "?" + parametri.toString());
+            const dati = await risposta.json();
+
+            if (!dati.ok) {
+                throw new Error(dati.errore || "Errore dello script");
+            }
+
+            return dati.indirizzo;
+        }
+
+        // PASSO 2: invia il file direttamente a Drive, con avanzamento
+        function inviaFile(indirizzo, file, suProgresso) {
+            return new Promise((resolve, reject) => {
+                const xhr = new XMLHttpRequest();
+                xhr.open("PUT", indirizzo);
+                xhr.setRequestHeader("Content-Type", tipoDi(file));
+                xhr.timeout = 300000;
+
+                xhr.upload.onprogress = (evento) => {
+                    if (evento.lengthComputable) {
+                        suProgresso(Math.round((evento.loaded / evento.total) * 100));
+                    }
+                };
+
+                xhr.onload = () => {
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        resolve();
+                    } else {
+                        reject(new Error("Stato " + xhr.status));
+                    }
+                };
+
+                xhr.onerror = () => reject(new Error("Errore di rete"));
+                xhr.ontimeout = () => reject(new Error("Tempo scaduto"));
+
+                xhr.send(file);
+            });
+        }
+
+        function creaVoce(file) {
+            const riga = document.createElement("li");
+
+            const nome = document.createElement("span");
+            nome.className = "f-nome";
+            nome.textContent = file.name;
+
+            const statoVoce = document.createElement("span");
+            statoVoce.className = "f-stato";
+            statoVoce.textContent = "In coda";
+
+            const barra = document.createElement("div");
+            barra.className = "f-barra";
+            const riempi = document.createElement("div");
+            barra.appendChild(riempi);
+
+            riga.append(nome, statoVoce, barra);
+            elenco.appendChild(riga);
+
+            return { riga: riga, stato: statoVoce, riempi: riempi };
+        }
+
+        async function caricaConRiprova(file, voce) {
+            for (let tentativo = 1; tentativo <= TENTATIVI; tentativo++) {
+                try {
+                    voce.stato.textContent =
+                        tentativo === 1 ? "Preparazione..." : "Nuovo tentativo " + tentativo + "...";
+                    voce.riempi.style.width = "0%";
+
+                    const indirizzo = await chiediIndirizzo(file);
+
+                    await inviaFile(indirizzo, file, (percento) => {
+                        voce.stato.textContent = percento + "%";
+                        voce.riempi.style.width = percento + "%";
+                    });
+
+                    voce.stato.textContent = "Caricata \u2713";
+                    voce.riga.classList.add("fatto");
+                    return;
+
+                } catch (errore) {
+                    if (tentativo === TENTATIVI) throw errore;
+                    await pausa(1500 * tentativo);
+                }
+            }
+        }
+
+        async function avviaCaricamento(files) {
+            scegli.disabled = true;
+            elenco.innerHTML = "";
+            stato.textContent = "";
+
+            const voci = files.map(creaVoce);
+            let prossima = 0;
+            let completate = 0;
+            let fallite = 0;
+
+            window.addEventListener("beforeunload", avviso);
+
+            let schermo = null;
+            try {
+                if ("wakeLock" in navigator) {
+                    schermo = await navigator.wakeLock.request("screen");
+                }
+            } catch (errore) {}
+
+            async function operaio() {
+                while (prossima < files.length) {
+                    const i = prossima++;
+
+                    try {
+                        await caricaConRiprova(files[i], voci[i]);
+                        completate++;
+                    } catch (errore) {
+                        fallite++;
+                        voci[i].stato.textContent = "Non riuscita";
+                        voci[i].riga.classList.add("errore");
+                    }
+
+                    stato.textContent = "Caricate " + completate + " di " + files.length;
+                }
+            }
+
+            const numeroOperai = Math.min(IN_PARALLELO, files.length);
+            await Promise.all(Array.from({ length: numeroOperai }, operaio));
+
+            window.removeEventListener("beforeunload", avviso);
+            if (schermo) schermo.release().catch(() => {});
+
+            if (fallite === 0) {
+                stato.textContent = "Grazie! Hai caricato " + completate + (completate === 1 ? " foto." : " foto.");
+            } else {
+                stato.textContent =
+                    fallite + (fallite === 1 ? " foto non è stata caricata" : " foto non sono state caricate") +
+                    ": riprova a sceglierle.";
+            }
+
+            scegli.textContent = "Carica altre foto";
+            scegli.disabled = false;
+        }
+
+        scegli.addEventListener("click", () => fileInput.click());
+
+        fileInput.addEventListener("change", () => {
+            let files = Array.from(fileInput.files);
+            fileInput.value = "";
+
+            if (files.length === 0) return;
+
+            salvaNome();
+
+            if (files.length > MAX_FOTO) {
+                files = files.slice(0, MAX_FOTO);
+                alert("Puoi caricare fino a " + MAX_FOTO + " foto alla volta: ho preso le prime " + MAX_FOTO + ".");
+            }
+
+            avviaCaricamento(files);
+        });
+    </script>
+
+</body>
+</html>

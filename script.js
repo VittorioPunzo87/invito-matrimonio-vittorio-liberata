@@ -50,6 +50,56 @@ function launchPetals() {
   }
 }
 
+const leafRain = document.getElementById("leafRain");
+const MAX_LEAVES = window.innerWidth < 600 ? 10 : 18;
+let leafRainOn = false;
+
+function dropLeaf(preRoll) {
+  if (document.hidden || leafRain.childElementCount >= MAX_LEAVES) return;
+
+  const leaf = document.createElement("span");
+  leaf.className = "fall-leaf";
+
+  const img = document.createElement("img");
+  img.src = PETAL_IMAGES[Math.floor(Math.random() * PETAL_IMAGES.length)];
+  img.alt = "";
+  img.draggable = false;
+  leaf.appendChild(img);
+
+  const size = rand(18, 44);
+  const dur = 17 - ((size - 18) / 26) * 8;           // grandi piu' veloci: da 17s a 9s
+  const elapsed = preRoll ? rand(0, dur * 0.7) : 0;  // all'inizio alcune sono gia' a meta' caduta
+
+  leaf.style.setProperty("--x", rand(0, 100).toFixed(1) + "%");
+  leaf.style.setProperty("--size", size.toFixed(0) + "px");
+  leaf.style.setProperty("--opacity", rand(0.6, 0.95).toFixed(2));
+  leaf.style.setProperty("--dur", dur.toFixed(1) + "s");
+  leaf.style.setProperty("--delay", "-" + elapsed.toFixed(1) + "s");
+  leaf.style.setProperty("--drift", rand(-80, 120).toFixed(0) + "px");
+  leaf.style.setProperty("--sway", rand(20, 55).toFixed(0) + "px");
+  leaf.style.setProperty("--sway-dur", rand(2.2, 4).toFixed(2) + "s");
+  leaf.style.setProperty("--phase", "-" + rand(0, 3).toFixed(2) + "s");
+  leaf.style.setProperty("--tilt", rand(25, 70).toFixed(0) + "deg");
+
+  leafRain.appendChild(leaf);
+  setTimeout(() => leaf.remove(), (dur - elapsed) * 1000 + 300);
+}
+
+function startLeafRain() {
+  if (leafRainOn || !leafRain) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  leafRainOn = true;
+
+  // primo gruppo, gia' sparso sullo schermo
+  for (let i = 0; i < Math.round(MAX_LEAVES / 2); i++) dropLeaf(true);
+
+  // poi una foglia nuova ogni 0,7-1,3 secondi
+  (function next() {
+    dropLeaf(false);
+    setTimeout(next, rand(700, 1300));
+  })();
+}
+
 let opened = false;
 
 // Piccolo effetto sonoro simile allo scorrimento della carta
@@ -143,6 +193,7 @@ function showInvitation() {
     setTimeout(() => {
         cover.style.display = "none";
         inside.style.display = "flex";
+		startLeafRain();
         window.scrollTo(0, 0);
 
         requestAnimationFrame(() => {

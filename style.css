@@ -1503,6 +1503,52 @@ body {
   #cover .petals { display: none; }
 }
 
+/* FOGLIE CHE CADONO SULL'INVITO */
+.leaf-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fall-leaf {
+  position: absolute;
+  top: -70px;
+  left: var(--x);
+  width: var(--size);
+  opacity: var(--opacity, 0.9);
+  animation: leaf-fall var(--dur) linear var(--delay, 0s) both;
+}
+
+.fall-leaf img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation:
+    leaf-sway var(--sway-dur) ease-in-out var(--phase, 0s) infinite alternate,
+    leaf-tilt var(--sway-dur) ease-in-out var(--phase, 0s) infinite alternate;
+}
+
+@keyframes leaf-fall {
+  from { translate: 0 0; }
+  to   { translate: var(--drift) calc(100vh + 140px); }
+}
+
+@keyframes leaf-sway {
+  from { translate: calc(var(--sway) * -1) 0; }
+  to   { translate: var(--sway) 0; }
+}
+
+@keyframes leaf-tilt {
+  from { rotate: calc(var(--tilt) * -1); }
+  to   { rotate: var(--tilt); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-rain { display: none; }
+}
+
 /* ========================================
    SFONDO E TESTO SU SMARTPHONE
    La zona visibile si sposta a destra per mostrare l'acero;

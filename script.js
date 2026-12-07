@@ -6,6 +6,49 @@ const envelope = document.getElementById("envelope");
 const cover = document.getElementById("cover");
 const inside = document.getElementById("inside");
 const invitation = document.getElementById("invitation");
+const petalsBox = document.getElementById("petals");
+
+const PETAL_IMAGES = ["foglia1.webp", "foglia2.webp", "foglia3.webp","foglia4.webp"]
+  .map((name) => "assets-autunnali/" + name);
+const PETAL_COUNT = 45;
+const PETAL_DELAY = 3500; // quando il lembo e' quasi aperto
+
+function rand(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+function launchPetals() {
+  const spread = Math.min(420, window.innerWidth * 0.5);
+
+  for (let i = 0; i < PETAL_COUNT; i++) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+
+    const img = document.createElement("img");
+    img.src = PETAL_IMAGES[Math.floor(Math.random() * PETAL_IMAGES.length)];
+    img.alt = "";
+    img.draggable = false;
+    petal.appendChild(img);
+
+    const angle = rand(-80, 80) * Math.PI / 180; // 0 = dritto verso l'alto
+    const power = rand(0.55, 1);                 // forza del lancio
+    const dur = rand(3.2, 4.6);
+    const delay = rand(0, 1.6);
+
+    petal.style.setProperty("--size", rand(26, 56).toFixed(0) + "px");
+    petal.style.setProperty("--dx", (Math.sin(angle) * spread * power).toFixed(0) + "px");
+    petal.style.setProperty("--up", Math.max(Math.cos(angle) * 320 * power, 90).toFixed(0) + "px");
+    petal.style.setProperty("--down", rand(110, 210).toFixed(0) + "px");
+    petal.style.setProperty("--spin", rand(-540, 540).toFixed(0) + "deg");
+    petal.style.setProperty("--dur", dur.toFixed(2) + "s");
+    petal.style.setProperty("--delay", delay.toFixed(2) + "s");
+
+    petalsBox.appendChild(petal);
+
+    // pulizia: elimina il petalo quando ha finito
+    setTimeout(() => petal.remove(), (dur + delay) * 1000 + 200);
+  }
+}
 
 let opened = false;
 
@@ -129,6 +172,7 @@ function openEnvelope() {
 
     // Fase 4: si mostra la partecipazione completa
     setTimeout(showInvitation, LEAVE_DELAY);
+	setTimeout(launchPetals, PETAL_DELAY);
 }
 
 

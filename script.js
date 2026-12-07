@@ -19,6 +19,7 @@ function rand(min, max) {
 
 function launchPetals() {
   const spread = Math.min(650, window.innerWidth * 0.5);
+  const lift = Math.min(520, window.innerHeight * 0.55);
 
   for (let i = 0; i < PETAL_COUNT; i++) {
     const petal = document.createElement("span");
@@ -32,12 +33,12 @@ function launchPetals() {
 
     const angle = rand(-85, 85) * Math.PI / 180; // 0 = dritto verso l'alto
     const power = rand(0.55, 1);                 // forza del lancio
-    const dur = rand(3.2, 4.6);
+    const dur = rand(4, 5.6);
     const delay = rand(0, 1.6);
 
     petal.style.setProperty("--size", rand(26, 56).toFixed(0) + "px");
     petal.style.setProperty("--dx", (Math.sin(angle) * spread * power).toFixed(0) + "px");
-    petal.style.setProperty("--up", Math.max(Math.cos(angle) * 320 * power, 90).toFixed(0) + "px");
+    petal.style.setProperty("--up", Math.max(Math.cos(angle) * lift * power, 120).toFixed(0) + "px");
     petal.style.setProperty("--down", rand(110, 210).toFixed(0) + "px");
     petal.style.setProperty("--spin", rand(-540, 540).toFixed(0) + "deg");
     petal.style.setProperty("--dur", dur.toFixed(2) + "s");
@@ -102,63 +103,102 @@ function startLeafRain() {
 
 let opened = false;
 
-// Piccolo effetto sonoro simile allo scorrimento della carta
-function playPaperSound() {
-    try {
-        const AudioContext =
-            window.AudioContext || window.webkitAudioContext;
+/* ========================================
+   SUONI (generati dal browser, nessun file)
+======================================== */
 
-        if (!AudioContext) return;
+let audioCtx = null;
 
-        const audioContext = new AudioContext();
-        const duration = 0.35;
-        const sampleRate = audioContext.sampleRate;
-
-        const buffer = audioContext.createBuffer(
-            1,
-            sampleRate * duration,
-            sampleRate
-        );
-
-        const data = buffer.getChannelData(0);
-
-        for (let i = 0; i < data.length; i++) {
-            const fade = 1 - i / data.length;
-            data[i] = (Math.random() * 2 - 1) * fade;
-        }
-
-        const source = audioContext.createBufferSource();
-        const filter = audioContext.createBiquadFilter();
-        const volume = audioContext.createGain();
-
-        source.buffer = buffer;
-
-        filter.type = "lowpass";
-        filter.frequency.value = 1400;
-
-        volume.gain.setValueAtTime(
-            0.035,
-            audioContext.currentTime
-        );
-
-        volume.gain.exponentialRampToValueAtTime(
-            0.001,
-            audioContext.currentTime + duration
-        );
-
-        source.connect(filter);
-        filter.connect(volume);
-        volume.connect(audioContext.destination);
-
-        source.start();
-
-        source.onended = () => {
-            audioContext.close();
-        };
-
-    } catch (error) {
-        console.log("Audio non disponibile:", error);
+function getAudio() {
+    if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
     }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+}
+
+function noiseBuffer(ctx, seconds) {
+    const buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * seconds), ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    return buffer;
+}
+
+// Ceralacca che si stacca: "tac" secco, piccolo scricchiolio, tonfo sordo
+function playSealSound(when = 0) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + when;
+
+    const crack = ctx.createBufferSource();
+    crack.buffer = noiseBuffer(ctx, 0.25);
+
+    const band = ctx.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = 2200;
+    band.Q.value = 1.2;
+
+    const crackGain = ctx.createGain();
+    crackGain.gain.setValueAtTime(0.0001, t);
+    crackGain.gain.exponentialRampToValueAtTime(0.35, t + 0.004);
+    crackGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    crackGain.gain.exponentialRampToValueAtTime(0.18, t + 0.075);
+    crackGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+
+    crack.connect(band);
+    band.connect(crackGain);
+    crackGain.connect(ctx.destination);
+    crack.start(t);
+    crack.stop(t + 0.25);
+
+    const thump = ctx.createOscillator();
+    thump.type = "sine";
+    thump.frequency.setValueAtTime(140, t);
+    thump.frequency.exponentialRampToValueAtTime(55, t + 0.1);
+
+    const thumpGain = ctx.createGain();
+    thumpGain.gain.setValueAtTime(0.4, t);
+    thumpGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+
+    thump.connect(thumpGain);
+    thumpGain.connect(ctx.destination);
+    thump.start(t);
+    thump.stop(t + 0.14);
+}
+
+// Fruscio di carta: rumore filtrato con ampiezza che varia a scatti
+function playPaperSound(when = 0, duration = 0.7) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + when;
+
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuffer(ctx, duration);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(1200, t);
+    filter.frequency.linearRampToValueAtTime(3200, t + duration);
+    filter.Q.value = 0.7;
+
+    const gain = ctx.createGain();
+    const steps = 14;
+    gain.gain.setValueAtTime(0.0001, t);
+    for (let i = 1; i <= steps; i++) {
+        const envelope = Math.sin((i / steps) * Math.PI);
+        gain.gain.linearRampToValueAtTime(
+            rand(0.02, 0.1) * envelope + 0.0001,
+            t + (i / steps) * duration
+        );
+    }
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(t);
+    src.stop(t + duration);
 }
 
 // Apertura della busta
@@ -211,6 +251,9 @@ function openEnvelope() {
     opened = true;
 
     hint.style.opacity = "0";
+	playSealSound(0);                           // la ceralacca si stacca
+    playPaperSound(0.6, 0.5);                   // il lembo si solleva
+    playPaperSound(RISE_DELAY / 1000, 1.2);     // il cartoncino scivola fuori
 
     // Fase 1: si apre il lembo
     scene.classList.add("is-open");

@@ -66,28 +66,31 @@
         </section>
 
         <!-- Dal giorno delle nozze -->
-        <section id="foto-aperto" hidden>
+	<section id="foto-aperto" hidden>
 
-            <label for="foto-nome">Il tuo nome (facoltativo)</label>
-            <input type="text" id="foto-nome" maxlength="40" placeholder="Così sappiamo chi ringraziare" autocomplete="name">
+    <p class="foto-limite">
+        Puoi caricare al massimo 20 foto per invitato.
+    </p>
 
-            <input type="file" id="foto-file" accept="image/*" multiple hidden>
-            <button type="button" id="foto-scegli" class="btn-foto">Scegli le foto</button>
+    <label for="foto-nome">Il tuo nome (facoltativo)</label>
+    <input type="text" id="foto-nome" maxlength="40" placeholder="Così sappiamo chi ringraziare" autocomplete="name">
 
-            <p class="foto-privacy">
-                Caricando le foto accetti che siano condivise
-                con gli sposi e con gli altri invitati.
-            </p>
+    <input type="file" id="foto-file" accept="image/*" multiple hidden>
+    <button type="button" id="foto-scegli" class="btn-foto">Scegli le foto</button>
 
-            <p class="foto-attenzione">
-                Puoi sceglierne fino a 20 alla volta.
-                Tieni lo schermo acceso fino al termine.
-            </p>
+    <p class="foto-privacy">
+        Caricando le foto accetti che siano condivise
+        con gli sposi e con gli altri invitati.
+    </p>
 
-            <ul id="foto-elenco"></ul>
-            <p id="foto-stato" role="status" aria-live="polite"></p>
+    <p class="foto-attenzione">
+        Tieni lo schermo acceso fino al termine del caricamento.
+    </p>
 
-        </section>
+    <ul id="foto-elenco"></ul>
+    <p id="foto-stato" role="status" aria-live="polite"></p>
+
+</section>
 
     </main>
 

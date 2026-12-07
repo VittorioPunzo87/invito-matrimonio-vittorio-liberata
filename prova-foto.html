@@ -33,37 +33,59 @@
             log.textContent += "\n" + testo;
         }
 
+        if (location.protocol === "file:") {
+            log.textContent =
+                "ATTENZIONE: questa pagina e' aperta da un file del computer.\n" +
+                "Non puo' funzionare: apri l'indirizzo online su github.io.";
+            invia.disabled = true;
+        } else {
+            scrivi("Origine: " + location.origin);
+        }
+
         async function caricaFile(file, nome) {
             const tipo = file.type || "image/jpeg";
 
-            // 1) chiedi allo script l'indirizzo di caricamento
-            const risposta = await fetch(SCRIPT_URL, {
-                method: "POST",
-                body: JSON.stringify({
-                    azione: "avvia",
-                    origine: location.origin,
-                    nome: nome,
-                    nomeFile: file.name,
-                    tipo: tipo,
-                    dimensione: file.size
-                })
-            });
+            // PASSO 1: chiedi allo script l'indirizzo di caricamento
+            let risposta;
+            try {
+                risposta = await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        azione: "avvia",
+                        origine: location.origin,
+                        nome: nome,
+                        nomeFile: file.name,
+                        tipo: tipo,
+                        dimensione: file.size
+                    })
+                });
+            } catch (errore) {
+                throw new Error("PASSO 1 (script): " + errore.message);
+            }
 
             const dati = await risposta.json();
 
             if (!dati.ok) {
-                throw new Error(dati.errore + (dati.dettaglio ? " - " + dati.dettaglio : ""));
+                throw new Error(
+                    "PASSO 1 (script): " + dati.errore +
+                    (dati.dettaglio ? " - " + dati.dettaglio : "")
+                );
             }
 
-            // 2) manda il file direttamente a Drive
-            const invio = await fetch(dati.indirizzo, {
-                method: "PUT",
-                headers: { "Content-Type": tipo },
-                body: file
-            });
+            // PASSO 2: manda il file direttamente a Drive
+            let invio;
+            try {
+                invio = await fetch(dati.indirizzo, {
+                    method: "PUT",
+                    headers: { "Content-Type": tipo },
+                    body: file
+                });
+            } catch (errore) {
+                throw new Error("PASSO 2 (Drive): " + errore.message);
+            }
 
             if (!invio.ok) {
-                throw new Error("Caricamento rifiutato (stato " + invio.status + ")");
+                throw new Error("PASSO 2 (Drive): rifiutato, stato " + invio.status);
             }
         }
 

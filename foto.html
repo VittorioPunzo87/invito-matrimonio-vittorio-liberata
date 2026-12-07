@@ -140,12 +140,26 @@
             evento.preventDefault();
             evento.returnValue = "";
         }
+function idDispositivo() {
+    try {
+        let id = localStorage.getItem("fotoDispositivo");
+        if (!id) {
+            id = crypto.randomUUID();
+            localStorage.setItem("fotoDispositivo", id);
+        }
+        return id;
+    } catch (errore) {
+        return crypto.randomUUID();
+    }
+}
+
 
         // PASSO 1: chiede allo script l'indirizzo di caricamento
         async function chiediIndirizzo(file) {
             const parametri = new URLSearchParams({
                 azione: "avvia",
                 origine: location.origin,
+				dispositivo: idDispositivo(),
                 nome: nomeInput.value.trim(),
                 nomeFile: file.name,
                 tipo: tipoDi(file),
@@ -156,8 +170,10 @@
             const dati = await risposta.json();
 
             if (!dati.ok) {
-                throw new Error(dati.errore || "Errore dello script");
-            }
+				const errore = new Error(dati.errore || "Errore dello script");
+				errore.definitivo = dati.limite === true;
+				throw errore;
+}
 
             return dati.indirizzo;
         }
@@ -232,7 +248,7 @@
                     return;
 
                 } catch (errore) {
-                    if (tentativo === TENTATIVI) throw errore;
+                    if (tentativo === TENTATIVI || errore.definitivo) throw errore;
                     await pausa(1500 * tentativo);
                 }
             }
@@ -266,7 +282,7 @@
                         completate++;
                     } catch (errore) {
                         fallite++;
-                        voci[i].stato.textContent = "Non riuscita";
+                        voci[i].stato.textContent = errore.definitivo ? "Limite raggiunto" : "Non riuscita";
                         voci[i].riga.classList.add("errore");
                     }
 

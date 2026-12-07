@@ -258,7 +258,11 @@ body {
     font-weight: 500;
     margin-bottom: 5px;
 }
-.map-link {
+
+/* BOTTONI: stessa regola per "Come arrivare", "Conferma la presenza" e "Invia la conferma" */
+.map-link,
+#rsvp-open,
+#rsvp-submit {
     display: inline-block;
     margin-top: 10px;
     padding: 9px 26px;
@@ -266,6 +270,7 @@ body {
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 16px;
     font-weight: 600;
+    line-height: 1.6;
     letter-spacing: 2px;
     text-transform: uppercase;
     text-decoration: none;
@@ -273,28 +278,15 @@ body {
     border-radius: 30px;
     background: rgba(251, 248, 240, 0.7);
     box-shadow: 0 2px 8px rgba(101, 59, 67, 0.08);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
     transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
 }
 
-.map-link {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 9px 26px;
-    color: var(--terracotta);
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid var(--gold);
-    border-radius: 30px;
-    background: rgba(251, 248, 240, 0.7);
-    box-shadow: 0 2px 8px rgba(101, 59, 67, 0.08);
-    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
-}
-
-.map-link::before {
+.map-link::before,
+#rsvp-open::before,
+#rsvp-submit::before {
     content: "";
     display: inline-block;
     width: 22px;
@@ -308,7 +300,11 @@ body {
 }
 
 .map-link:hover,
-.map-link:active {
+.map-link:active,
+#rsvp-open:hover,
+#rsvp-open:active,
+#rsvp-submit:hover,
+#rsvp-submit:active {
     background: var(--terracotta);
     border-color: var(--terracotta);
     color: var(--paper);
@@ -316,7 +312,22 @@ body {
 }
 
 .map-link:hover::before,
-.map-link:active::before {
+.map-link:active::before,
+#rsvp-open:hover::before,
+#rsvp-open:active::before,
+#rsvp-submit:hover::before,
+#rsvp-submit:active::before {
+    background-color: var(--champagne);
+}
+
+/* I due bottoni del modulo vanno centrati e distanziati */
+#rsvp-open,
+#rsvp-submit {
+    display: block;
+    width: fit-content;
+    margin: 28px auto 0;
+}
+
     background-color: var(--champagne);
 }
 
@@ -702,47 +713,6 @@ body {
     cursor: pointer;
 }
 
-#rsvp-submit {
-    display: block;
-    margin: 28px auto 0;
-    padding: 11px 32px;
-    color: var(--terracotta);
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    border: 1px solid var(--gold);
-    border-radius: 30px;
-    background: rgba(251, 248, 240, 0.7);
-    box-shadow: 0 2px 8px rgba(101, 59, 67, 0.08);
-    cursor: pointer;
-    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
-}
-
-#rsvp-submit::before {
-    content: "";
-    display: inline-block;
-    width: 22px;
-    height: 14px;
-    margin-right: 8px;
-    vertical-align: -2px;
-    background-color: var(--gold);
-    -webkit-mask: var(--rings) center / contain no-repeat;
-    mask: var(--rings) center / contain no-repeat;
-    transition: background-color 0.25s;
-}
-
-#rsvp-submit:hover {
-    background: var(--terracotta);
-    border-color: var(--terracotta);
-    color: var(--paper);
-    transform: translateY(-1px);
-}
-
-#rsvp-submit:hover::before {
-    background-color: var(--champagne);
-}
 
 #rsvp-submit:disabled {
     opacity: 0.6;
@@ -922,30 +892,6 @@ body {
     padding-top: 0;
 }
 
-/* Schermata di ringraziamento centrata */
-
-.rsvp-section:has(.rsvp-success:not([hidden])) {
-    min-height: 75vh;
-    margin-top: 60px;
-    padding: 45px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    box-sizing: border-box;
-    transform: translateY(35px);
-}
-
-.rsvp-section:has(.rsvp-success:not([hidden])) #rsvp-intro {
-    display: none;
-}
-
-.rsvp-section:has(.rsvp-success:not([hidden])) .form-container {
-    width: 100%;
-    max-width: 540px;
-    margin: 0 auto;
-    padding: 0;
-}
 
 /* Messaggio di errore RSVP */
 
@@ -1628,4 +1574,81 @@ body {
       0 0 6px rgba(255, 250, 240, 0.95),
       0 1px 2px rgba(255, 250, 240, 0.9);
   }
+}
+
+/* FINESTRA POP-UP DEL MODULO */
+.rsvp-dialog {
+    width: min(92vw, 560px);
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid rgba(217, 198, 158, 0.7);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #FFFCF6 0%, #FBF7EF 55%, #F5EEE3 100%);
+    color: var(--text);
+    box-shadow: 0 25px 70px rgba(40, 30, 20, 0.35);
+}
+
+.rsvp-dialog::backdrop {
+    background: rgba(40, 30, 20, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+.rsvp-dialog[open] {
+    animation: dialogIn 0.35s ease both;
+}
+
+@keyframes dialogIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+.rsvp-dialog .form-container {
+    max-width: none;
+    margin: 0;
+    padding: 48px 35px 35px;
+    border: none;
+    background: transparent;
+}
+
+.rsvp-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.25s;
+}
+
+.rsvp-close:hover {
+    color: var(--terracotta);
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+.rsvp-thanks {
+    max-width: 420px;
+    margin: 28px auto 0;
+    padding: 14px 22px;
+    color: var(--terracotta);
+    font-size: 21px;
+    font-style: italic;
+    border-top: 1px solid var(--gold-light);
+    border-bottom: 1px solid var(--gold-light);
+}
+
+@media (max-width: 600px) {
+    .rsvp-dialog .form-container {
+        padding: 48px 17px 24px;
+    }
 }

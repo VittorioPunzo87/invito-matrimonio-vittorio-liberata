@@ -328,8 +328,16 @@
             Vi chiediamo di confermare la vostra
             partecipazione entro la data che comunicheremo.
         </p>
+<button type="button" id="rsvp-open">Conferma la presenza</button>
 
+<p class="rsvp-thanks" id="rsvp-thanks" hidden>
+    Grazie! Abbiamo ricevuto la tua risposta.
+</p>
     </div>
+
+<dialog id="rsvp-dialog" class="rsvp-dialog" aria-label="Conferma presenza">
+
+    <button type="button" class="rsvp-close" id="rsvp-close" aria-label="Chiudi">&times;</button>
 
     <div class="form-container">
 
@@ -508,7 +516,7 @@
         </iframe>
 
     </div>
-
+</dialog>
 </section>
 
 

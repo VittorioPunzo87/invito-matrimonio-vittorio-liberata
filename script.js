@@ -330,6 +330,20 @@ const descrizioneInput =
 
 const rsvpSubmit = document.getElementById("rsvp-submit");
 const rsvpMessage = document.getElementById("rsvp-message");
+const rsvpDialog = document.getElementById("rsvp-dialog");
+const rsvpOpen = document.getElementById("rsvp-open");
+const rsvpClose = document.getElementById("rsvp-close");
+const rsvpThanks = document.getElementById("rsvp-thanks");
+
+if (rsvpDialog && rsvpOpen && rsvpClose) {
+    rsvpOpen.addEventListener("click", () => rsvpDialog.showModal());
+    rsvpClose.addEventListener("click", () => rsvpDialog.close());
+
+    // clic sullo sfondo scuro = chiude
+    rsvpDialog.addEventListener("click", (event) => {
+        if (event.target === rsvpDialog) rsvpDialog.close();
+    });
+}
 
 const responseFrame =
     document.getElementById("rsvp-response-frame");
@@ -544,10 +558,12 @@ if (
 
             rsvpForm.style.display = "none";
 
-            const rsvpIntro = document.getElementById("rsvp-intro");
+            if (rsvpOpen) {
+                rsvpOpen.style.display = "none";
+            }
 
-            if (rsvpIntro) {
-                rsvpIntro.style.display = "none";
+            if (rsvpThanks) {
+                rsvpThanks.hidden = false;
             }
 
             rsvpMessage.style.display = "none";
@@ -566,10 +582,6 @@ if (
                     formContainer.classList.add("rsvp-completed");
                 }
 
-                successScreen.scrollIntoView({
-                    behavior: "smooth",
-                    block: "center"
-                });
 
             }
 

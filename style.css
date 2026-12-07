@@ -262,7 +262,7 @@ body {
 /* BOTTONI: stessa regola per "Come arrivare", "Conferma la presenza" e "Invia la conferma" */
 .map-link,
 #rsvp-open,
-#rsvp-submit 
+#rsvp-submit,
 .btn-foto {
     display: inline-block;
     margin-top: 10px;

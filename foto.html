@@ -19,6 +19,7 @@
         .foto-intro { font-size: 19px; line-height: 1.8; color: var(--text); margin-bottom: 8px; }
         .foto-avviso { margin-top: 30px; padding: 24px 16px; font-size: 22px; font-style: italic; line-height: 1.7; color: var(--terracotta); border-top: 1px solid var(--gold-light); border-bottom: 1px solid var(--gold-light); }
 
+        .foto-limite { margin: 30px 0 0; font-size: 30px; font-weight: 500; line-height: 1.6; color: var(--terracotta); }		
         #foto-aperto label { display: block; margin: 26px 0 8px; font-size: 19px; font-weight: 500; color: var(--dark); }
         #foto-nome { width: 100%; padding: 13px 14px; box-sizing: border-box; border: 1px solid rgba(180, 157, 112, 0.55); border-radius: 4px; background: #fffdf9; color: var(--dark); font-family: inherit; font-size: 16px; outline: none; }
         #foto-nome:focus { border-color: #b49d70; box-shadow: 0 0 0 2px rgba(180, 157, 112, 0.12); }
@@ -69,7 +70,7 @@
 	<section id="foto-aperto" hidden>
 
     <p class="foto-limite">
-        E' possibile caricare fino a 20 foto per invitato.
+        È possibile caricare fino a 20 foto per invitato.
     </p>
 
     <label for="foto-nome">Il tuo nome (facoltativo)</label>
@@ -320,7 +321,7 @@ function idDispositivo() {
 
             if (files.length > MAX_FOTO) {
                 files = files.slice(0, MAX_FOTO);
-                alert("Puoi caricare fino a " + MAX_FOTO + " foto alla volta: ho preso le prime " + MAX_FOTO + ".");
+                  alert("Puoi caricare al massimo " + MAX_FOTO + " foto per volta: ho preso le prime " + MAX_FOTO + ".");
             }
 
             avviaCaricamento(files);

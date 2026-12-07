@@ -19,6 +19,7 @@
     --burgundy: #653B43;
     --lilac: #B6A1C5;
     --dusty-blue: #829BB8;
+	    --rings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Ccircle cx='11' cy='10' r='7.5' fill='none' stroke='black' stroke-width='1.8'/%3E%3Ccircle cx='21' cy='10' r='7.5' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E");
 }
 
 * {
@@ -175,9 +176,12 @@ body {
 }
 
 .section-ornament {
-    color: var(--terracotta);
-    font-size: 27px;
-    margin-bottom: 22px;
+    width: 36px;
+    height: 22px;
+    margin: 0 auto 22px;
+    background-color: var(--terracotta);
+    -webkit-mask: var(--rings) center / contain no-repeat;
+    mask: var(--rings) center / contain no-repeat;
 }
 
 .event-section h2,
@@ -269,11 +273,52 @@ body {
 }
 
 .map-link::before {
-    content: "✦ ";
-    color: var(--gold);
-    transition: color 0.25s;
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 14px;
+    margin-right: 8px;
+    vertical-align: -2px;
+    background-color: var(--gold);
+    -webkit-mask: var(--rings) center / contain no-repeat;
+    mask: var(--rings) center / contain no-repeat;
+    transition: background-color 0.25s;
 }
 
+.map-link::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 14px;
+    margin-right: 8px;
+    vertical-align: -2px;
+    background-color: var(--gold);
+    -webkit-mask: var(--rings) center / contain no-repeat;
+    mask: var(--rings) center / contain no-repeat;
+    transition: background-color 0.25s;
+}
+
+.map-link:hover::before,
+.map-link:active::before {
+    background-color: var(--champagne);
+}
+.map-link::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 14px;
+    margin-right: 8px;
+    vertical-align: -2px;
+    background-color: var(--gold);
+    -webkit-mask: var(--rings) center / contain no-repeat;
+    mask: var(--rings) center / contain no-repeat;
+    transition: background-color 0.25s;
+}
+
+.map-link:hover::before,
+.map-link:active::before {
+    background-color: var(--champagne);
+}
 .map-link:hover,
 .map-link:active {
     background: var(--terracotta);
@@ -671,22 +716,44 @@ body {
 
 #rsvp-submit {
     display: block;
-    width: 100%;
-    padding: 15px 20px;
-    border: 1px solid #ad9567;
-    border-radius: 4px;
-    background: #ad9567;
-    color: #ffffff;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 17px;
+    margin: 28px auto 0;
+    padding: 11px 32px;
+    color: var(--terracotta);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 16px;
+    font-weight: 600;
     letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    background: rgba(251, 248, 240, 0.7);
+    box-shadow: 0 2px 8px rgba(101, 59, 67, 0.08);
     cursor: pointer;
-    transition: background 0.25s, color 0.25s;
+    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+#rsvp-submit::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 14px;
+    margin-right: 8px;
+    vertical-align: -2px;
+    background-color: var(--gold);
+    -webkit-mask: var(--rings) center / contain no-repeat;
+    mask: var(--rings) center / contain no-repeat;
+    transition: background-color 0.25s;
 }
 
 #rsvp-submit:hover {
-    background: transparent;
-    color: var(--dark);
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: var(--paper);
+    transform: translateY(-1px);
+}
+
+#rsvp-submit:hover::before {
+    background-color: var(--champagne);
 }
 
 #rsvp-submit:disabled {

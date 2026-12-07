@@ -1655,3 +1655,37 @@ body:has(dialog[open]) {
         padding: 48px 17px 24px;
     }
 }
+
+/* Pulsante foto nell'invito */
+#photos .btn-foto {
+    display: block;
+    width: fit-content;
+    margin: 28px auto 0;
+}
+
+/* Finché non è il 18 ottobre: grigio e non cliccabile */
+.btn-foto.is-locked {
+    opacity: 0.5;
+    filter: grayscale(1);
+    pointer-events: none;
+    cursor: default;
+}
+
+.photos-note {
+    margin-top: 12px;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text);
+}
+
+// Pulsante foto: si attiva da solo il giorno delle nozze
+const FOTO_APERTURA = new Date("2027-10-18T00:00:00+02:00");
+const photosBtn = document.getElementById("photos-btn");
+const photosNote = document.getElementById("photos-note");
+
+if (photosBtn && Date.now() >= FOTO_APERTURA.getTime()) {
+    photosBtn.href = "foto.html";
+    photosBtn.classList.remove("is-locked");
+    photosBtn.removeAttribute("aria-disabled");
+    photosNote.hidden = true;
+}

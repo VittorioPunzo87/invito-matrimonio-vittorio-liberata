@@ -18,7 +18,7 @@ function rand(min, max) {
 }
 
 function launchPetals() {
-  const spread = Math.min(420, window.innerWidth * 0.5);
+  const spread = Math.min(650, window.innerWidth * 0.5);
 
   for (let i = 0; i < PETAL_COUNT; i++) {
     const petal = document.createElement("span");
@@ -30,7 +30,7 @@ function launchPetals() {
     img.draggable = false;
     petal.appendChild(img);
 
-    const angle = rand(-80, 80) * Math.PI / 180; // 0 = dritto verso l'alto
+    const angle = rand(-85, 85) * Math.PI / 180; // 0 = dritto verso l'alto
     const power = rand(0.55, 1);                 // forza del lancio
     const dur = rand(3.2, 4.6);
     const delay = rand(0, 1.6);

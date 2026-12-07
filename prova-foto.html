@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Prova caricamento foto</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 520px; margin: 30px auto; padding: 0 16px; line-height: 1.5; }
+        input, button { display: block; width: 100%; font-size: 16px; margin: 10px 0; padding: 10px; box-sizing: border-box; }
+        #log { white-space: pre-wrap; background: #f4f1ea; padding: 12px; border-radius: 6px; font-size: 14px; margin-top: 16px; }
+    </style>
+</head>
+<body>
+
+    <h1>Prova caricamento foto</h1>
+
+    <input type="text" id="nome" placeholder="Il tuo nome (facoltativo)">
+    <input type="file" id="foto" accept="image/*" multiple>
+    <button type="button" id="invia">Carica</button>
+
+    <div id="log">Pronto.</div>
+
+    <script>
+        const SCRIPT_URL = "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnSzfO8TUbLD9IUGln37YHCpkzaLnBKRWea2ekNcKhi8jcf1CeTn_nT9j9G96r-G4ugE56Hflg9dALzjuhh4is3ItgLP-T49g9auvb_h10c3HR7Bap3sxLTaQ5JL26HILOmzSHgPMEf7Lf703_iIzU8vw26vc4S_-A8BaLSlK8djTgf5QuCwH_mmXehsp5xja1Mq3ZieuMdqTEjQ77ro4fJcoGhh-F4O1dRPyr-JXxM5Nal3qIty6eo13reUQb5x_XNK5bRfGg7RpA324LXQKxdS654AHA&lib=Mi_uyUYdgn5yub-xyVx2ki4j2lYWGeOP2";
+
+        const nomeInput = document.getElementById("nome");
+        const fotoInput = document.getElementById("foto");
+        const invia = document.getElementById("invia");
+        const log = document.getElementById("log");
+
+        function scrivi(testo) {
+            log.textContent += "\n" + testo;
+        }
+
+        async function caricaFile(file, nome) {
+            const tipo = file.type || "image/jpeg";
+
+            // 1) chiedi allo script l'indirizzo di caricamento
+            const risposta = await fetch(SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                    azione: "avvia",
+                    origine: location.origin,
+                    nome: nome,
+                    nomeFile: file.name,
+                    tipo: tipo,
+                    dimensione: file.size
+                })
+            });
+
+            const dati = await risposta.json();
+
+            if (!dati.ok) {
+                throw new Error(dati.errore + (dati.dettaglio ? " - " + dati.dettaglio : ""));
+            }
+
+            // 2) manda il file direttamente a Drive
+            const invio = await fetch(dati.indirizzo, {
+                method: "PUT",
+                headers: { "Content-Type": tipo },
+                body: file
+            });
+
+            if (!invio.ok) {
+                throw new Error("Caricamento rifiutato (stato " + invio.status + ")");
+            }
+        }
+
+        invia.addEventListener("click", async () => {
+            const files = Array.from(fotoInput.files);
+
+            if (files.length === 0) {
+                scrivi("Scegli almeno una foto.");
+                return;
+            }
+
+            invia.disabled = true;
+            log.textContent = "Inizio: " + files.length + " foto";
+
+            for (const file of files) {
+                const mb = (file.size / 1048576).toFixed(1);
+                const inizio = Date.now();
+
+                try {
+                    await caricaFile(file, nomeInput.value);
+                    const secondi = ((Date.now() - inizio) / 1000).toFixed(1);
+                    scrivi("OK  " + file.name + " (" + mb + " MB) in " + secondi + " s");
+                } catch (errore) {
+                    scrivi("ERRORE  " + file.name + " (" + mb + " MB): " + errore.message);
+                }
+            }
+
+            scrivi("Fine.");
+            invia.disabled = false;
+        });
+    </script>
+
+</body>
+</html>

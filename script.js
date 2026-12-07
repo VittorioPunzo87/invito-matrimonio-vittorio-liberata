@@ -11,7 +11,7 @@ const petalsBox = document.getElementById("petals");
 const PETAL_IMAGES = ["foglia1.webp", "foglia2.webp", "foglia3.webp","foglia4.webp"]
   .map((name) => "assets-autunnali/" + name);
 const PETAL_COUNT = 45;
-const PETAL_DELAY = 3500; // quando il lembo e' quasi aperto
+const PETAL_DELAY = 1500; // quando il lembo e' quasi aperto
 
 function rand(min, max) {
   return min + Math.random() * (max - min);

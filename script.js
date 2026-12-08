@@ -287,7 +287,7 @@ envelope.addEventListener("keydown", (event) => {
 ======================================== */
 
 const weddingDate = new Date(
-    "2027-10-18T00:00:00+02:00"
+    "2026-01-01T00:00:00+02:00"
 ).getTime();
 
 let countdownInterval;

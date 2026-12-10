@@ -1702,3 +1702,23 @@ body:has(dialog[open]) {
     font-style: italic;
     color: var(--text);
 }
+
+.sposi {
+    width: 200px;
+    margin: 0 auto 6px;
+}
+.sposi img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.sposi::after {              /* ombra morbida sotto i piedi */
+    content: "";
+    display: block;
+    width: 110px;
+    height: 14px;
+    margin: -12px auto 0;
+    background: rgba(48, 34, 20, .3);
+    border-radius: 50%;
+    filter: blur(6px);
+}

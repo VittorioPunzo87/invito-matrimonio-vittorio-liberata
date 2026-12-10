@@ -99,6 +99,7 @@
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsJULB3dTvIqEyKUa_FeAWZ0JClleQRlHC6kdR1Cl5DSKn8nZ3PFQ5wVLmSg4BUgLm/exec";
 
         const DATA_APERTURA = new Date("2027-10-18T00:00:00+02:00");
+		const DATA_CHIUSURA = new Date("2027-10-22T00:00:00+02:00");
         const MAX_FOTO = 20;
         const IN_PARALLELO = 3;
         const TENTATIVI = 3;
@@ -113,7 +114,13 @@
 
         // Aperto dal 18 ottobre 2027. Per le prove: aggiungi ?prova all'indirizzo
         const prova = new URLSearchParams(location.search).has("prova");
-        const aperto = prova || Date.now() >= DATA_APERTURA.getTime();
+        const adesso = Date.now();
+		const aperto = prova || (adesso >= DATA_APERTURA.getTime() && adesso < DATA_CHIUSURA.getTime());
+
+		if (adesso >= DATA_CHIUSURA.getTime() && !prova) {
+			document.querySelector(".foto-avviso").innerHTML =
+				"Il caricamento delle foto è terminato.<br>Grazie a tutti!";
+}
 
         sezioneChiusa.hidden = aperto;
         sezioneAperta.hidden = !aperto;
@@ -283,7 +290,7 @@ function idDispositivo() {
                         completate++;
                     } catch (errore) {
                         fallite++;
-                        voci[i].stato.textContent = errore.definitivo ? "Limite raggiunto" : "Non riuscita";
+                        voci[i].stato.textContent = errore.definitivo ? errore.message : "Non riuscita";
                         voci[i].riga.classList.add("errore");
                     }
 

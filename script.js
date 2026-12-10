@@ -293,32 +293,46 @@ const weddingDate = new Date(
 let countdownInterval;
 
 /* ========================================
-   PULSANTE FOTO: si attiva il giorno delle nozze
+   PULSANTI FOTO
+   - fino alle nozze: caricamento non disponibile
+   - dal giorno delle nozze: si possono caricare le foto
+   - da FOTO_VISIONE: caricamento chiuso, si possono guardare le foto
 ======================================== */
+
+const FOTO_VISIONE = new Date("2027-10-18T00:00:00+02:00").getTime();   // da rimettere: 2027-10-22
+const FOTO_CARTELLA = "https://drive.google.com/drive/folders/1K33ULAMjFnZevk4aG3n0JgnAb8iHGCbE?usp=sharing";
 
 const photosBtn = document.getElementById("photos-btn");
 const photosNote = document.getElementById("photos-note");
-
-if (photosBtn && Date.now() >= weddingDate) {
-    photosBtn.href = "foto.html";
-    photosBtn.classList.remove("is-locked");
-    photosBtn.removeAttribute("aria-disabled");
-    photosNote.hidden = true;
-}
-
-/* ========================================
-   PULSANTE "GUARDA TUTTE LE FOTO": compare dopo le nozze
-======================================== */
-
-const FOTO_VISIONE = new Date("2027-10-18T00:00:00+02:00").getTime();
-const FOTO_CARTELLA = "https://drive.google.com/drive/folders/1K33ULAMjFnZevk4aG3n0JgnAb8iHGCbE?usp=sharing";
-
 const photosView = document.getElementById("photos-view");
 
-if (photosView && Date.now() >= FOTO_VISIONE) {
-    photosView.href = FOTO_CARTELLA;
-    photosView.hidden = false;
+const adesso = Date.now();
+
+if (photosBtn && photosNote) {
+    if (adesso >= FOTO_VISIONE) {
+        // Caricamento chiuso: il pulsante resta grigio, cambia solo la nota
+        photosNote.textContent = "Il caricamento delle foto è terminato";
+    } else if (adesso >= weddingDate) {
+        // Periodo di caricamento
+        photosBtn.href = "foto.html";
+        photosBtn.classList.remove("is-locked");
+        photosBtn.removeAttribute("aria-disabled");
+        photosNote.hidden = true;
+    }
 }
+
+const photosViewNote = document.getElementById("photos-view-note");
+
+if (photosView && adesso >= FOTO_VISIONE) {
+    photosView.href = FOTO_CARTELLA;
+    photosView.classList.remove("is-locked");
+    photosView.removeAttribute("aria-disabled");
+
+    if (photosViewNote) {
+        photosViewNote.hidden = true;
+    }
+}
+
 
 function updateCountdown() {
 

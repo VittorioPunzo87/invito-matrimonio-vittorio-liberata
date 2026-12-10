@@ -1669,7 +1669,7 @@ body:has(dialog[open]) {
 }
 
 #photos #photos-view {
-    margin-top: 14px;
+    margin-top: 28px;
 }
 
 /* Finché non è il 18 ottobre: grigio e non cliccabile */

@@ -310,7 +310,7 @@ if (photosBtn && Date.now() >= weddingDate) {
    PULSANTE "GUARDA TUTTE LE FOTO": compare dopo le nozze
 ======================================== */
 
-const FOTO_VISIONE = new Date("2027-10-22T00:00:00+02:00").getTime();
+const FOTO_VISIONE = new Date("2026-01-01T00:00:00+02:00").getTime();
 const FOTO_CARTELLA = "https://drive.google.com/drive/folders/1K33ULAMjFnZevk4aG3n0JgnAb8iHGCbE?usp=sharing";
 
 const photosView = document.getElementById("photos-view");

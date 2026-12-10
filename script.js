@@ -292,6 +292,20 @@ const weddingDate = new Date(
 
 let countdownInterval;
 
+/* ========================================
+   PULSANTE FOTO: si attiva il giorno delle nozze
+======================================== */
+
+const photosBtn = document.getElementById("photos-btn");
+const photosNote = document.getElementById("photos-note");
+
+if (photosBtn && Date.now() >= weddingDate) {
+    photosBtn.href = "foto.html";
+    photosBtn.classList.remove("is-locked");
+    photosBtn.removeAttribute("aria-disabled");
+    photosNote.hidden = true;
+}
+
 function updateCountdown() {
 
     const now = new Date().getTime();

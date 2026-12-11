@@ -184,6 +184,10 @@ body {
     border-bottom: none;
 }
 
+.event-reception .event-details {
+    border-bottom: none;
+}
+
 .section-ornament {
     width: 72px;
     height: 45px;
@@ -323,8 +327,9 @@ body {
 
 .closing-section {
     padding: 65px 10px 5px;
+    margin-top: 40px;
+    border-top: 1px solid var(--gold);
 }
-
 .closing-section h2 {
     font-family: "Great Vibes", cursive;
     font-size: 51px;

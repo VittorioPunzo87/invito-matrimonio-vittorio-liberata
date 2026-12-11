@@ -175,6 +175,15 @@ body {
     border-top: 1px solid var(--gold-light);
 }
 
+.event-section.event-reception {
+    margin-top: 40px;
+    border-top: 1px solid var(--gold);
+}
+
+.event-ceremony .event-details {
+    border-bottom: none;
+}
+
 .section-ornament {
     width: 72px;
     height: 45px;
@@ -257,6 +266,8 @@ body {
     font-weight: 500;
     margin-bottom: 5px;
 }
+
+
 
 /* BOTTONI: stessa regola per "Come arrivare", "Conferma la presenza" e "Invia la conferma" */
 .map-link,
@@ -446,11 +457,7 @@ body {
     .event-section {
         padding: 45px 5px;
     }
-	
-	.event-section.event-reception {
-    margin-top: 40px;
-    border-top: 1px solid var(--gold);
-}
+
 	
     .event-section h2 {
         font-size: 33px;

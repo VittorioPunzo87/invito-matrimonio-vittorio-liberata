@@ -19,7 +19,6 @@
     --burgundy: #653B43;
     --lilac: #B6A1C5;
     --dusty-blue: #829BB8;
-	    --rings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20'%3E%3Ccircle cx='11' cy='10' r='7.5' fill='none' stroke='black' stroke-width='1.8'/%3E%3Ccircle cx='21' cy='10' r='7.5' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E");
 }
 
 * {
@@ -284,23 +283,6 @@ body {
     appearance: none;
     transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
 }
-
-.map-link::before,
-#rsvp-open::before,
-#rsvp-submit::before,
-.btn-foto::before {
-    content: "";
-    display: inline-block;
-    width: 22px;
-    height: 14px;
-    margin-right: 8px;
-    vertical-align: -2px;
-    background-color: var(--gold);
-    -webkit-mask: var(--rings) center / contain no-repeat;
-    mask: var(--rings) center / contain no-repeat;
-    transition: background-color 0.25s;
-}
-
 .map-link:hover,
 .map-link:active,
 #rsvp-open:hover,
@@ -313,17 +295,6 @@ body {
     border-color: var(--terracotta);
     color: var(--paper);
     transform: translateY(-1px);
-}
-
-.map-link:hover::before,
-.map-link:active::before,
-#rsvp-open:hover::before,
-#rsvp-open:active::before,
-#rsvp-submit:hover::before,
-#rsvp-submit:active::before,
-.btn-foto:hover::before,
-.btn-foto:active::before {
-    background-color: var(--champagne);
 }
 
 /* I due bottoni del modulo vanno centrati e distanziati */
@@ -467,7 +438,7 @@ body {
     }
 
     .date {
-        font-size: 21px;
+        font-size: 25px;
         letter-spacing: 4px;
         padding: 10px 15px;
     }

@@ -438,7 +438,7 @@ body {
     }
 
     .date {
-        font-size: 25px;
+        font-size: 30px;
         letter-spacing: 4px;
         padding: 10px 15px;
     }
@@ -1677,7 +1677,7 @@ body:has(dialog[open]) {
 
 .sposi {
     width: 200px;
-    margin: -70px auto 10px;
+    margin: -55px auto 10px;
 }
 .sposi img {
     display: block;

@@ -688,4 +688,94 @@ if (
 
     });
 
+/* ========================================
+   MUSICA DI SOTTOFONDO
+   Parte al primo tocco sulla busta (serve un gesto dell'utente).
+======================================== */
+(function () {
+    var VOLUME = 0.35;          // volume finale (da 0 a 1)
+    var DISSOLVENZA = 3000;     // millisecondi per arrivare al volume
+
+    var musica = new Audio("assets-autunnali/valzer.mp3");
+    musica.loop = true;
+    musica.preload = "auto";
+    musica.volume = 0;
+
+    var bottone = document.getElementById("musica-toggle");
+    var inRiproduzione = false;
+    var avviata = false;
+
+    function memorizza(valore) {
+        try { localStorage.setItem("musicaSpenta", valore ? "1" : "0"); } catch (e) {}
+    }
+    function eraSpenta() {
+        try { return localStorage.getItem("musicaSpenta") === "1"; } catch (e) { return false; }
+    }
+
+    function aggiornaBottone() {
+        if (!bottone) { return; }
+        bottone.classList.toggle("is-off", !inRiproduzione);
+        bottone.setAttribute("aria-pressed", inRiproduzione ? "true" : "false");
+        bottone.setAttribute("aria-label", inRiproduzione ? "Spegni la musica" : "Accendi la musica");
+    }
+
+    function salivolume() {
+        var inizio = performance.now();
+        function passo(ora) {
+            if (!inRiproduzione) { return; }
+            var t = Math.max(0, Math.min(1, (ora - inizio) / DISSOLVENZA));
+            musica.volume = VOLUME * t;
+            if (t < 1) { requestAnimationFrame(passo); }
+        }
+        requestAnimationFrame(passo);
+    }
+
+    function accendi() {
+        inRiproduzione = true;
+        aggiornaBottone();
+        var promessa = musica.play();
+        if (promessa && promessa.catch) {
+            promessa.catch(function () { inRiproduzione = false; aggiornaBottone(); });
+        }
+        salivolume();
+    }
+
+    function spegni() {
+        inRiproduzione = false;
+        musica.pause();
+        aggiornaBottone();
+    }
+
+    // primo tocco sulla busta: avvia la musica (se l'ospite non l'aveva spenta)
+    var busta = document.querySelector("#cover .envelope");
+    if (busta) {
+        busta.addEventListener("click", function () {
+            if (avviata) { return; }
+            avviata = true;
+            if (bottone) { bottone.hidden = false; }
+            if (eraSpenta()) { inRiproduzione = false; aggiornaBottone(); }
+            else { accendi(); }
+        });
+    }
+
+    // bottone per spegnere e riaccendere
+    if (bottone) {
+        bottone.addEventListener("click", function () {
+            if (inRiproduzione) { spegni(); memorizza(true); }
+            else { accendi(); memorizza(false); }
+        });
+    }
+
+    // se si cambia scheda o si blocca il telefono, la musica si ferma
+    var riprendere = false;
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            riprendere = inRiproduzione;
+            if (inRiproduzione) { musica.pause(); }
+        } else if (riprendere) {
+            musica.play().catch(function () {});
+        }
+    });
+})();
+
 }

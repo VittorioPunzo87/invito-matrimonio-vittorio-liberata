@@ -1735,3 +1735,48 @@ body:has(dialog[open]) {
     border-radius: 50%;
     filter: blur(6px);
 }
+
+/* Pulsante musica */
+#musica-toggle {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: rgba(251, 248, 240, 0.85);
+    color: var(--terracotta);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(101, 59, 67, 0.15);
+    -webkit-tap-highlight-color: transparent;
+}
+
+#musica-toggle[hidden] {
+    display: none;
+}
+
+#musica-toggle::before {
+    content: "♪";
+}
+
+/* Musica spenta: nota barrata */
+#musica-toggle.is-off {
+    color: var(--gold);
+}
+
+#musica-toggle.is-off::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 50%;
+    border-top: 2px solid var(--terracotta);
+    transform: rotate(-45deg);
+}

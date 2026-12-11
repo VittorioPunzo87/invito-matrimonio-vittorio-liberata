@@ -1137,10 +1137,11 @@ body {
 }
 
 #cover .card-flowers {
-  width: 200px;
-  height: 84px;
+  width: 170px;
+  height: 71px;
   flex: none;
   background: url("fiori_trasparenti_v2.png") center / 100% 100% no-repeat;
+}
 }
 
 #cover .card-kicker {
@@ -1155,10 +1156,10 @@ body {
 #cover .card-cover h1 {
   color: #9a5a50;
   font-family: "Great Vibes", "Brush Script MT", cursive;
-  font-size: 38px;
+  font-size: 34px;
   font-weight: normal;
   line-height: 1.15;
-  margin: 2px 0 6px;
+  margin: 0 0 4px;
 }
 
 #cover .card-intro {
@@ -1167,6 +1168,28 @@ body {
   font-size: 13px;
   font-weight: 400;
   line-height: 1.6;
+}
+
+#cover .card-sposi {
+  width: 74px;
+  margin-top: -6px;
+  flex: none;
+}
+
+#cover .card-sposi img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#cover .card-date {
+  padding: 3px 12px;
+  color: #b69a62;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 17px;
+  letter-spacing: 4px;
+  border-top: 1px solid #cdbb96;
+  border-bottom: 1px solid #cdbb96;
 }
 
 /* =====================================

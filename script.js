@@ -8,7 +8,7 @@ const inside = document.getElementById("inside");
 const invitation = document.getElementById("invitation");
 const petalsBox = document.getElementById("petals");
 
-const PETAL_IMAGES = ["foglia1.webp", "foglia2.webp", "foglia3.webp","foglia4.webp"]
+const PETAL_IMAGES = ["foglia1.webp", "foglia2.webp", "foglia3.webp","foglia4.webp" ,"foglia5.webp" ,"foglia6.webp" ,"foglia7.webp"]
   .map((name) => "assets-autunnali/" + name);
 const PETAL_COUNT = 45;
 const PETAL_DELAY = 1500; // quando il lembo e' quasi aperto

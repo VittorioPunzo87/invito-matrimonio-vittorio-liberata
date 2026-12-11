@@ -124,7 +124,7 @@ body {
     letter-spacing: 4px;
     line-height: 1.9;
     text-transform: uppercase;	
-	font-weight: bold; /* oppure 700 */
+	font-weight: 600;
 }
 
 .monogram {
